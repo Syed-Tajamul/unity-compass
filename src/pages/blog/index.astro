@@ -96,12 +96,14 @@ const categories = ['All', ...Array.from(new Set(blogPosts.map((p) => p.category
           <div class="hero-cta-btn-1 mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#articles"
-              class="inline-flex items-center justify-center gap-3 px-8 sm:px-9 py-4 rounded-md sm:rounded-lg bg-gradient-to-r from-[#FF3130] to-[#E02625] hover:from-[#E02625] hover:to-[#C61E1D] text-white text-base font-bold shadow-[0_8px_24px_-4px_rgba(255,49,48,0.25)] hover:shadow-[0_12px_28px_-2px_rgba(255,49,48,0.35)] cursor-pointer whitespace-nowrap transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+              class="group inline-flex items-center justify-between gap-3.5 pl-7 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#FF3130] to-[#E02625] hover:from-[#E02625] hover:to-[#C61E1D] text-white text-base font-bold shadow-[0_8px_24px_-4px_rgba(255,49,48,0.25)] hover:shadow-[0_12px_28px_-2px_rgba(255,49,48,0.35)] cursor-pointer whitespace-nowrap transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
             >
               <span>Explore Articles</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
+              <span class="w-8 h-8 rounded-full bg-white text-[#FF3130] flex items-center justify-center transition-transform duration-200 group-hover:translate-y-0.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </span>
             </a>
           </div>
         </div>

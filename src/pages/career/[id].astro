@@ -366,9 +366,14 @@ const { job } = Astro.props;
                 <button
                   type="submit"
                   id="detail-submit-btn"
-                  class="w-full py-3 px-4 rounded-md sm:rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF3130] hover:bg-[#E02625] shadow-md shadow-[#FF3130]/25 active:scale-[0.98] transition-all cursor-pointer"
+                  class="group w-full py-2 pl-5 pr-2 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#FF3130] hover:bg-[#E02625] shadow-md shadow-[#FF3130]/25 active:scale-[0.98] transition-all cursor-pointer inline-flex items-center justify-between gap-2"
                 >
-                  Submit Application
+                  <span class="mx-auto pl-7">Submit Application</span>
+                  <span class="w-7 h-7 rounded-full bg-white text-[#FF3130] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </span>
                 </button>
               </div>
 

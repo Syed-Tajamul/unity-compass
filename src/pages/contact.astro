@@ -71,24 +71,28 @@ const directionsUrl = companyInfo.googleMaps || `https://www.google.com/maps/dir
           <div class="mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#send-message"
-              class="inline-flex items-center justify-center gap-3 px-8 sm:px-9 py-4 rounded-md sm:rounded-lg bg-gradient-to-r from-[#0C487A] via-[#0B2553] to-[#07192C] hover:from-[#0B2553] hover:to-[#051324] text-white text-base font-bold shadow-[0_8px_24px_-4px_rgba(12,72,122,0.30)] hover:shadow-[0_12px_28px_-2px_rgba(12,72,122,0.42)] cursor-pointer whitespace-nowrap transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+              class="group inline-flex items-center justify-between gap-3.5 pl-7 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#0B2553] to-[#07192C] hover:from-[#0B2553] hover:to-[#051324] text-white text-base font-bold shadow-[0_8px_24px_-4px_rgba(12,72,122,0.30)] hover:shadow-[0_12px_28px_-2px_rgba(12,72,122,0.42)] cursor-pointer whitespace-nowrap transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
             >
               <span>Send Us a Message</span>
-              <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
+              <span class="w-8 h-8 rounded-full bg-white text-[#0B2553] flex items-center justify-center transition-transform duration-200 group-hover:translate-y-0.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </span>
             </a>
 
             <a
               href={hubspotMeetingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md sm:rounded-lg border border-slate-300 hover:border-[#0C487A] bg-white hover:bg-slate-50 text-[#0B2553] font-bold text-base shadow-xs hover:shadow-md transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+              class="group inline-flex items-center justify-between gap-3.5 pl-6 pr-2.5 py-2.5 rounded-full border border-slate-300 hover:border-[#0C487A] bg-white hover:bg-slate-50 text-[#0B2553] font-bold text-base shadow-xs hover:shadow-md transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
             >
               <span>Book a Strategy Call</span>
-              <svg class="w-4 h-4 text-[#0C487A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              <span class="w-8 h-8 rounded-full bg-[#0C487A] text-white flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </span>
             </a>
           </div>
         </div>
@@ -368,21 +372,28 @@ const directionsUrl = companyInfo.googleMaps || `https://www.google.com/maps/dir
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2.5 rounded-md sm:rounded-lg bg-gradient-to-r from-[#0C487A] via-[#0B2553] to-[#07192C] hover:from-[#0B2553] hover:to-[#051324] px-6 py-3.5 text-sm font-bold text-white shadow-[0_8px_22px_-5px_rgba(12,72,122,0.30)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-4px_rgba(12,72,122,0.40)]"
+              class="group inline-flex items-center justify-between gap-3 rounded-full bg-gradient-to-r from-[#0C487A] via-[#0B2553] to-[#07192C] hover:from-[#0B2553] hover:to-[#051324] pl-6 pr-2 py-2 text-sm font-bold text-white shadow-[0_8px_22px_-5px_rgba(12,72,122,0.30)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-4px_rgba(12,72,122,0.40)]"
               aria-label={`Get directions to ${companyInfo.address.full}`}
             >
               <span>Get Directions</span>
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0B2553] transition-transform duration-200 group-hover:translate-x-0.5">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </span>
             </a>
             <a
               href={hubspotMeetingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center rounded-md sm:rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-[#0B2553] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0C487A] hover:shadow-md"
+              class="group inline-flex items-center justify-between gap-3 rounded-full border border-slate-300 bg-white pl-6 pr-2 py-2 text-sm font-bold text-[#0B2553] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0C487A] hover:shadow-md"
             >
-              Book a Meeting
+              <span>Book a Meeting</span>
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B2553] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </span>
             </a>
           </div>
         </div>

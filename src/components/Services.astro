@@ -62,10 +62,14 @@ import ServiceCard from './ServiceCard.astro';
       <div class="flex items-center gap-3 shrink-0">
         <a
           href="/contact"
-          class="btn-outline-transition-navy inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md sm:rounded-lg text-xs font-bold uppercase tracking-wider shadow-sm active:scale-[0.98] cursor-pointer"
+          class="btn-outline-transition-navy group inline-flex items-center justify-between gap-3.5 pl-6 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm active:scale-[0.98] cursor-pointer"
         >
           <span>Schedule Scoping Call</span>
-          <span aria-hidden="true">&rarr;</span>
+          <span class="w-7 h-7 rounded-full bg-[#0B2553] text-white group-hover:bg-white group-hover:text-[#0B2553] flex items-center justify-center transition-all duration-200 group-hover:translate-x-0.5">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
         </a>
       </div>
     </div>

@@ -109,12 +109,15 @@ const resourcesDropdown = [
           <!-- Dropdown Panel: Solid White Card (Zero Transparency Bleed, 100% Readable) -->
           <div class="nav-dropdown-panel absolute left-0 top-full -mt-1 w-[380px] sm:w-[420px] rounded-2xl bg-white p-2.5 shadow-[0_24px_50px_-10px_rgba(15,39,74,0.22),0_0_0_1px_rgba(15,39,74,0.08)] border border-slate-200 z-50">
             <div class="space-y-0.5">
-              {servicesDropdown
-                .filter((service) => service.href.replace(/\/$/, '') !== normalizedCurrentPath)
-                .map((service) => (
+              {servicesDropdown.map((service) => {
+                const isActive = service.href.replace(/\/$/, '') === normalizedCurrentPath;
+                return (
                   <a
                     href={service.href}
-                    class="dropdown-link-row group/item rounded-md sm:rounded-lg service-nav-item"
+                    aria-current={isActive ? 'page' : undefined}
+                    class={`dropdown-link-row group/item rounded-md sm:rounded-lg service-nav-item ${
+                      isActive ? 'is-active' : ''
+                    }`}
                   >
                     <div class="flex items-center gap-2.5 min-w-0 pr-1">
                       <span class="dropdown-pip shrink-0" aria-hidden="true"></span>
@@ -126,7 +129,8 @@ const resourcesDropdown = [
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
                     </svg>
                   </a>
-                ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -209,15 +213,20 @@ const resourcesDropdown = [
 
       </nav>
 
-      <!-- Zone 3 (Right): Aligned Action CTA Button with Soft Red-Tinted Shadow & Sheen -->
+      <!-- Zone 3 (Right): Gradient Pill CTA Button with Circular Arrow Badge -->
       <div class="hidden lg:flex items-center shrink-0">
         <a
           href="/contact"
-          class="group relative whitespace-nowrap inline-flex items-center justify-center h-10.5 sm:h-11 px-5.5 sm:px-6 rounded-md sm:rounded-lg bg-gradient-to-r from-[#FF3130] via-[#E02625] to-[#FF3130] bg-[length:200%_auto] hover:bg-right text-white text-xs sm:text-[13.5px] font-bold shadow-[0_4px_16px_-2px_rgba(255,49,48,0.25)] hover:shadow-[0_8px_22px_-2px_rgba(255,49,48,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer shrink-0 overflow-hidden"
+          class="group relative whitespace-nowrap inline-flex items-center justify-between gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF3130] via-[#E02625] to-[#1E40AF] bg-[length:200%_auto] hover:bg-right text-white text-xs sm:text-[13.5px] font-bold shadow-[0_4px_16px_-2px_rgba(255,49,48,0.28)] hover:shadow-[0_8px_22px_-2px_rgba(30,64,175,0.34)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer shrink-0 overflow-hidden"
         >
           <!-- Animated Light Beam Sheen on Hover -->
           <span class="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-out pointer-events-none"></span>
           <span class="relative z-10">Book a Strategy Call</span>
+          <span class="relative z-10 w-7 h-7 rounded-full bg-white text-[#FF3130] group-hover:text-[#1E40AF] flex items-center justify-center shadow-2xs transition-all duration-300 group-hover:translate-x-0.5">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
         </a>
       </div>
 
@@ -225,9 +234,14 @@ const resourcesDropdown = [
       <div class="flex lg:hidden items-center gap-2">
         <a
           href="/contact"
-          class="btn-needle-red px-3.5 py-1.5 text-xs font-semibold rounded-md sm:rounded-lg cursor-pointer"
+          class="btn-needle-red inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1 text-xs font-semibold rounded-full cursor-pointer"
         >
-          Book Call
+          <span>Book Call</span>
+          <span class="w-5 h-5 rounded-full bg-white text-[#FF3130] flex items-center justify-center">
+            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
         </a>
 
         <button
@@ -320,18 +334,20 @@ const resourcesDropdown = [
         </button>
         <div class="mobile-accordion-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
           <div class="overflow-hidden pl-3 pr-1 space-y-1">
-            {servicesDropdown
-              .filter((sub) => sub.href.replace(/\/$/, '') !== normalizedCurrentPath)
-              .map((sub) => (
+            {servicesDropdown.map((sub) => {
+              const isActive = sub.href.replace(/\/$/, '') === normalizedCurrentPath;
+              return (
                 <a
                   href={sub.href}
+                  aria-current={isActive ? 'page' : undefined}
                   class={`block px-3 py-2 rounded-md sm:rounded-lg text-sm font-medium transition-colors service-nav-item ${
-                    currentPath === sub.href ? 'text-[#FF3130] bg-red-50/60 font-semibold' : 'text-slate-700 hover:text-[#0C487A] hover:bg-slate-50'
+                    isActive ? 'text-[#FF3130] bg-red-50/60 font-semibold' : 'text-slate-700 hover:text-[#0C487A] hover:bg-slate-50'
                   }`}
                 >
                   {sub.name}
                 </a>
-              ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -533,19 +549,28 @@ const resourcesDropdown = [
     });
   });
 
-  function hideCurrentServiceLink() {
+  function updateActiveServiceLink() {
     const current = window.location.pathname.replace(/\/$/, '') || '/';
     document.querySelectorAll<HTMLAnchorElement>('.service-nav-item').forEach((link) => {
       const href = link.getAttribute('href')?.replace(/\/$/, '');
-      if (href && href === current) {
-        link.style.display = 'none';
+      const isActive = Boolean(href && href === current);
+      if (link.classList.contains('dropdown-link-row')) {
+        link.classList.toggle('is-active', isActive);
       } else {
-        link.style.display = '';
+        link.classList.toggle('text-[#FF3130]', isActive);
+        link.classList.toggle('bg-red-50/60', isActive);
+        link.classList.toggle('font-semibold', isActive);
+        link.classList.toggle('text-slate-700', !isActive);
+      }
+      if (isActive) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
       }
     });
   }
-  hideCurrentServiceLink();
-  document.addEventListener('astro:page-load', hideCurrentServiceLink);
+  updateActiveServiceLink();
+  document.addEventListener('astro:page-load', updateActiveServiceLink);
 
   document.addEventListener('keydown', (event) => {
     if (!menuOpen || !menu) return;

@@ -551,16 +551,21 @@ const aboutPageSchema = {
             href={meetingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md sm:rounded-lg bg-[#0C487A] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_26px_-10px_rgba(12,72,122,0.7)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0A2540] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF3130]"
+            class="group inline-flex min-h-12 items-center justify-between gap-3.5 rounded-full bg-[#0C487A] pl-6 pr-2 py-2 text-sm font-bold text-white shadow-[0_10px_26px_-10px_rgba(12,72,122,0.7)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0A2540] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF3130]"
           >
-            Talk with our team
-            <AboutIcon name="ArrowRight" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" stroke-width={2.25} />
+            <span>Talk with our team</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0C487A] transition-transform duration-300 group-hover:translate-x-0.5">
+              <AboutIcon name="ArrowRight" class="h-4 w-4" stroke-width={2.25} />
+            </span>
           </a>
           <a
             href={`mailto:${companyInfo.email}`}
-            class="inline-flex min-h-12 items-center justify-center rounded-md sm:rounded-lg border border-[#0C487A]/20 bg-white px-6 py-3 text-sm font-bold text-[#0C487A] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#0C487A]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C487A]"
+            class="group inline-flex min-h-12 items-center justify-between gap-3 rounded-full border border-[#0C487A]/20 bg-white pl-6 pr-2 py-2 text-sm font-bold text-[#0C487A] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#0C487A]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C487A]"
           >
-            {companyInfo.email}
+            <span>{companyInfo.email}</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#0C487A] text-white transition-transform duration-300 group-hover:translate-x-0.5">
+              <AboutIcon name="ArrowRight" class="h-4 w-4" stroke-width={2.25} />
+            </span>
           </a>
         </div>
       </div>

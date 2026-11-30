@@ -40,9 +40,9 @@ const sizeStyles = {
   lg: 'text-sm sm:text-base px-7 py-3.5 gap-2.5 font-bold uppercase tracking-wider',
 };
 
-const radiusStyles = className.split(/\s+/).some((value) => value.endsWith('rounded-full'))
-  ? 'rounded-full'
-  : 'rounded-md sm:rounded-lg';
+const radiusStyles = className.split(/\s+/).some((value) => value.startsWith('rounded-'))
+  ? ''
+  : 'rounded-full';
 const classes = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${radiusStyles} ${className}`;
 ---
 

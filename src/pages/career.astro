@@ -134,12 +134,14 @@ const faqs = [
           <div class="mt-8 sm:mt-10 flex items-center">
             <a
               href="#open-positions"
-              class="inline-flex items-center justify-center gap-3 px-8 sm:px-9 py-4 rounded-md sm:rounded-lg bg-gradient-to-r from-[#FF3130] to-[#E02625] hover:from-[#E02625] hover:to-[#C61E1D] text-white text-base font-bold shadow-[0_8px_24px_-4px_rgba(255,49,48,0.25)] hover:shadow-[0_12px_28px_-2px_rgba(255,49,48,0.35)] cursor-pointer whitespace-nowrap transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+              class="group inline-flex items-center justify-between gap-3.5 pl-7 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#FF3130] to-[#E02625] hover:from-[#E02625] hover:to-[#C61E1D] text-white text-base font-bold shadow-[0_8px_24px_-4px_rgba(255,49,48,0.25)] hover:shadow-[0_12px_28px_-2px_rgba(255,49,48,0.35)] cursor-pointer whitespace-nowrap transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
             >
               <span>Explore Open Positions</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
+              <span class="w-8 h-8 rounded-full bg-white text-[#FF3130] flex items-center justify-center transition-transform duration-200 group-hover:translate-y-0.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </span>
             </a>
           </div>
 
@@ -351,22 +353,26 @@ const faqs = [
           href={companyInfo.ceipal.candidatePortalUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#FF3130] to-[#E02625] hover:from-[#E02625] hover:to-[#C61E1D] shadow-lg shadow-[#FF3130]/25 hover:shadow-xl hover:shadow-[#FF3130]/35 transform hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+          class="group inline-flex items-center justify-between gap-3 pl-6 pr-2 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#FF3130] to-[#E02625] hover:from-[#E02625] hover:to-[#C61E1D] shadow-lg shadow-[#FF3130]/25 hover:shadow-xl hover:shadow-[#FF3130]/35 transform hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
         >
           <span>Submit Your Resume</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
+          <span class="w-8 h-8 rounded-full bg-white text-[#FF3130] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
         </a>
 
         <a
           href="/contact"
-          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0B2553] bg-slate-100 hover:bg-[#0B2553] hover:text-white border border-slate-200/90 transition-all shadow-xs"
+          class="group inline-flex items-center justify-between gap-3 pl-6 pr-2 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0B2553] bg-slate-100 hover:bg-[#0B2553] hover:text-white border border-slate-200/90 transition-all shadow-xs"
         >
           <span>Speak With Our Talent Team</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-          </svg>
+          <span class="w-8 h-8 rounded-full bg-[#0B2553] text-white group-hover:bg-white group-hover:text-[#0B2553] flex items-center justify-center transition-all duration-200 group-hover:translate-x-0.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
         </a>
       </div>
 
@@ -469,19 +475,26 @@ const faqs = [
           <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#open-positions"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 sm:px-10 py-4 rounded-md sm:rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF3130] hover:bg-[#E02625] shadow-lg shadow-[#FF3130]/30 active:scale-[0.98] transition-all cursor-pointer"
+              class="group w-full sm:w-auto inline-flex items-center justify-between gap-3.5 pl-6 pr-2 py-2 rounded-full font-bold text-xs uppercase tracking-wider text-white bg-[#FF3130] hover:bg-[#E02625] shadow-lg shadow-[#FF3130]/30 active:scale-[0.98] transition-all cursor-pointer"
             >
               <span>Explore Open Positions</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
+              <span class="w-8 h-8 rounded-full bg-white text-[#FF3130] flex items-center justify-center transition-transform duration-200 group-hover:translate-y-0.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </span>
             </a>
             
             <a
               href="/contact"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 sm:px-10 py-4 rounded-md sm:rounded-lg border border-white/20 hover:border-white bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+              class="group w-full sm:w-auto inline-flex items-center justify-between gap-3.5 pl-6 pr-2 py-2 rounded-full border border-white/25 hover:border-white bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
             >
               <span>Contact Recruitment</span>
+              <span class="w-8 h-8 rounded-full bg-white text-[#0B2553] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </span>
             </a>
           </div>
         </div>
