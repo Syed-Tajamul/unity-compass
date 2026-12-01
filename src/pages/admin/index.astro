@@ -22,78 +22,158 @@ import MainLayout from '../../layouts/MainLayout.astro';
   hideFooter={true}
 >
   <!-- ========================================================================= -->
-  <!-- GATE: LOGIN SCREEN (Displayed when unauthorized)                         -->
+  <!-- GATE: FULL-VIEWPORT SPLIT LOGIN (Minimal Topbar + Zero Scroll)            -->
   <!-- ========================================================================= -->
-  <div id="login-section" class="relative min-h-[85vh] flex items-center justify-center p-4 overflow-hidden bg-gradient-to-br from-[#F4F8FC] via-[#EBF3FA] to-[#DFEDF8]">
-    <!-- Technical Blueprint Check Pattern -->
-    <div
-      class="absolute inset-0 opacity-[0.24] mix-blend-multiply pointer-events-none"
-      style="background-size: 16px 16px; background-image: linear-gradient(to right, rgba(12, 72, 122, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(12, 72, 122, 0.08) 1px, transparent 1px);"
-      aria-hidden="true"
-    ></div>
+  <div id="login-section" class="relative min-h-dvh lg:h-dvh lg:max-h-dvh flex flex-col bg-gradient-to-br from-[#F4F8FC] via-[#EBF3FA] to-[#DFEDF8] overflow-y-auto lg:overflow-hidden">
 
-    <!-- Soft Ambient Radial Blue Glow -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(12,72,122,0.11)_0%,rgba(30,64,175,0.05)_45%,transparent_70%)] rounded-full blur-3xl pointer-events-none -z-10" aria-hidden="true"></div>
-
-    <div class="relative z-10 w-full max-w-md bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-8 sm:p-10 shadow-[0_20px_50px_-10px_rgba(12,72,122,0.14)] overflow-hidden">
-      <!-- Top Red Accent Stripe -->
-      <div class="absolute top-0 inset-x-0 h-1.5 bg-[#FF3130]"></div>
-
-      <div class="text-center mb-6">
-        <!-- Actual Unity Compass Official Logo -->
-        <div class="flex justify-center mb-4">
+    <!-- Minimal Admin Auth Topbar: Logo + View as User -->
+    <div class="relative z-20 shrink-0 h-16 sm:h-20 border-b border-slate-200/70 bg-gradient-to-r from-[#F4F8FC] via-[#EBF3FA] to-[#DFEDF8]">
+      <div
+        class="absolute inset-0 pointer-events-none opacity-30 -z-10"
+        style="background-size: 16px 16px; background-image: linear-gradient(to right, rgba(12, 72, 122, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(12, 72, 122, 0.06) 1px, transparent 1px);"
+        aria-hidden="true"
+      ></div>
+      <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <a href="/" class="flex items-center py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0C487A] shrink-0" aria-label="Unity Compass - Home">
           <img
             src="/images/Green-Minimal-Travel-Business-Logo.png"
             alt="Unity Compass"
-            class="h-10 sm:h-11 w-auto object-contain"
+            class="h-8 sm:h-10 w-auto object-contain"
           />
-        </div>
-
-        <h1 class="text-xl sm:text-2xl font-extrabold text-[#0B2553] tracking-tight">Admin Panel</h1>
-        <p class="text-xs text-slate-500 mt-1">Sign in with administrator credentials</p>
-      </div>
-
-      <form id="admin-login-form" class="space-y-4" novalidate>
-        <div>
-          <label class="block text-xs font-bold text-[#0B2553] uppercase tracking-wider mb-1.5">
-            Admin Email
-          </label>
-          <input
-            type="email"
-            id="admin-email"
-            required
-            autocomplete="email"
-            placeholder="admin@unitycompass.com"
-            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-[#0B2553] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B2553]/20 focus:border-[#0B2553] focus:bg-white transition-all placeholder:text-slate-400"
-          />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#0B2553] uppercase tracking-wider mb-1.5">
-            Password
-          </label>
-          <input
-            type="password"
-            id="admin-password"
-            required
-            autocomplete="current-password"
-            placeholder="••••••••"
-            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-[#0B2553] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B2553]/20 focus:border-[#0B2553] focus:bg-white transition-all placeholder:text-slate-400"
-          />
-        </div>
-
-        <div id="login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-[#FF3130] text-xs font-semibold text-center">
-          Invalid admin credentials. Access is restricted to administrators only.
-        </div>
-
-        <button
-          type="submit"
-          id="admin-login-btn"
-          class="w-full py-3.5 px-6 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#0B2553] hover:bg-[#0C487A] shadow-md shadow-[#0B2553]/20 active:scale-[0.98] transition-all cursor-pointer"
+        </a>
+        <a
+          href="/"
+          class="group inline-flex items-center gap-2 sm:gap-3 pl-4 pr-1.5 py-1.5 sm:pl-5 sm:pr-1.5 sm:py-1.5 rounded-full border border-[#0B2553]/20 hover:border-[#0C487A]/45 bg-white/90 hover:bg-white text-[#0B2553] text-xs sm:text-[13.5px] font-bold shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0"
         >
-          Sign In to Admin Panel
-        </button>
-      </form>
+          <span>View as User</span>
+          <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#0B2553] group-hover:bg-[#0C487A] text-white flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
+            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 50/50 Split on Desktop (lg+); Focused Centered Card on Mobile & Tablet -->
+    <div class="flex-1 lg:min-h-0 flex flex-col lg:flex-row">
+    
+    <!-- LEFT HALF: Bright Daytime U.S. Capitol Photo (Desktop lg+) -->
+    <div class="hidden lg:block relative lg:h-full lg:w-1/2 p-6 shrink-0">
+      <div class="relative w-full h-full overflow-hidden rounded-3xl bg-[#EBF3FA] border border-white/80 shadow-[0_20px_50px_-15px_rgba(12,72,122,0.20)]">
+        <img
+          src="/images/admin-auth-bg.jpg"
+          alt="United States Capitol Building under a clear blue sky"
+          class="w-full h-full object-cover object-center"
+          loading="eager"
+        />
+      </div>
+    </div>
+
+    <!-- RIGHT HALF: Elevated White Card over Blueprint Check Grid -->
+    <div class="relative flex-1 lg:w-1/2 lg:h-full flex items-center justify-center p-4 sm:p-8 lg:p-8">
+      <!-- Subtle Blueprint Check Pattern -->
+      <div
+        class="absolute inset-0 opacity-[0.24] mix-blend-multiply pointer-events-none"
+        style="background-size: 16px 16px; background-image: linear-gradient(to right, rgba(12, 72, 122, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(12, 72, 122, 0.08) 1px, transparent 1px);"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Soft Ambient Radial Glow -->
+      <div class="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] bg-[radial-gradient(circle,rgba(12,72,122,0.12)_0%,rgba(30,64,175,0.05)_45%,transparent_70%)] rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 w-full max-w-[420px] bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-6 sm:p-9 shadow-[0_24px_60px_-15px_rgba(12,72,122,0.16)]">
+        <!-- Clean Centered Header (No Duplicate Logo) -->
+        <div class="text-center mb-7">
+          <div class="mx-auto mb-4 w-11 h-11 rounded-2xl bg-[#F4F8FC] border border-[#0C487A]/15 text-[#0C487A] flex items-center justify-center shadow-2xs">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h1 class="text-2xl sm:text-[1.65rem] font-extrabold text-[#0B2553] tracking-tight">
+            Welcome back
+          </h1>
+          <p class="mt-1.5 text-sm text-slate-500">
+            Sign in to access your workspace
+          </p>
+        </div>
+
+        <form id="admin-login-form" class="space-y-5" novalidate>
+          <div>
+            <label for="admin-email" class="block text-xs font-semibold text-[#0B2553] mb-1.5">
+              Email
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="admin-email"
+                required
+                autocomplete="email"
+                placeholder="name@unitycompass.com"
+                class="admin-auth-input w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/40 text-[#0B2553] text-sm font-medium focus:outline-none focus:ring-4 focus:ring-[#0C487A]/10 focus:border-[#0C487A] focus:bg-white transition-all placeholder:text-slate-400"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="admin-password" class="block text-xs font-semibold text-[#0B2553] mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="admin-password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="admin-auth-input w-full pl-10 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50/40 text-[#0B2553] text-sm font-medium focus:outline-none focus:ring-4 focus:ring-[#0C487A]/10 focus:border-[#0C487A] focus:bg-white transition-all placeholder:text-slate-400"
+              />
+              <button
+                type="button"
+                id="toggle-admin-password"
+                aria-label="Show password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-[#0B2553] hover:bg-slate-100 transition-colors cursor-pointer"
+              >
+                <svg id="eye-open-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <svg id="eye-closed-icon" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-[#FF3130] text-xs font-semibold text-center">
+            Invalid credentials. Access is restricted to authorized personnel only.
+          </div>
+
+          <button
+            type="submit"
+            id="admin-login-btn"
+            class="group w-full py-2 pl-6 pr-2 rounded-full font-bold text-sm text-white bg-gradient-to-r from-[#0C487A] via-[#0B2553] to-[#07192C] hover:from-[#0B2553] hover:to-[#051324] shadow-[0_10px_24px_-6px_rgba(11,37,83,0.32)] hover:shadow-[0_14px_28px_-4px_rgba(11,37,83,0.42)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer inline-flex items-center justify-between gap-3"
+          >
+            <span id="admin-login-btn-label" class="mx-auto pl-9">Sign In</span>
+            <span class="w-9 h-9 rounded-full bg-white text-[#0B2553] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
     </div>
   </div>
 
@@ -688,6 +768,26 @@ import MainLayout from '../../layouts/MainLayout.astro';
                 </label>
 
                 <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="blog-input-category" class="block text-xs font-bold text-[#0B2553] uppercase tracking-wider">Label <span class="font-normal text-slate-400 normal-case">(Optional)</span></label>
+                    <button
+                      type="button"
+                      id="btn-clear-blog-label"
+                      class="hidden text-[11px] font-semibold text-slate-400 hover:text-[#FF3130] transition-colors cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    id="blog-input-category"
+                    placeholder="Enter a label (e.g. AI & GovTech)"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs text-[#0B2553] font-medium focus:outline-none focus:ring-2 focus:ring-[#0C487A]/20 focus:border-[#0C487A] transition-all placeholder:text-slate-400"
+                  />
+                  <div id="blog-label-chips" class="hidden flex-wrap gap-1.5 mt-2 max-h-28 overflow-y-auto pr-1"></div>
+                </div>
+
+                <div>
                   <label class="block text-xs font-bold text-[#0B2553] uppercase tracking-wider mb-1">Author</label>
                   <input
                     type="text"
@@ -1026,8 +1126,21 @@ import MainLayout from '../../layouts/MainLayout.astro';
       const emailInput = document.getElementById('admin-email') as HTMLInputElement | null;
       const passwordInput = document.getElementById('admin-password') as HTMLInputElement | null;
       const loginBtn = document.getElementById('admin-login-btn') as HTMLButtonElement | null;
+      const loginBtnLabel = document.getElementById('admin-login-btn-label');
+      const togglePasswordBtn = document.getElementById('toggle-admin-password');
+      const eyeOpenIcon = document.getElementById('eye-open-icon');
+      const eyeClosedIcon = document.getElementById('eye-closed-icon');
       const loginError = document.getElementById('login-error');
       const logoutBtn = document.getElementById('admin-logout-btn');
+
+      togglePasswordBtn?.addEventListener('click', () => {
+        if (!passwordInput) return;
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        eyeOpenIcon?.classList.toggle('hidden', isHidden);
+        eyeClosedIcon?.classList.toggle('hidden', !isHidden);
+      });
 
       function checkAuth() {
         const token = localStorage.getItem(AUTH_KEY);
@@ -1058,7 +1171,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
 
         if (loginBtn) {
           loginBtn.disabled = true;
-          loginBtn.textContent = 'Verifying...';
+          if (loginBtnLabel) loginBtnLabel.textContent = 'Verifying...';
         }
 
         try {
@@ -1087,7 +1200,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
         } finally {
           if (loginBtn) {
             loginBtn.disabled = false;
-            loginBtn.textContent = 'Sign In to Admin Panel';
+            if (loginBtnLabel) loginBtnLabel.textContent = 'Sign In';
           }
         }
       });
@@ -1306,11 +1419,12 @@ import MainLayout from '../../layouts/MainLayout.astro';
 
           grid.innerHTML = availableImages.map((img: any) => `
             <div
+              data-media-item
               onclick="window.selectMediaImage('${img.url}')"
               class="group relative rounded-2xl overflow-hidden border border-slate-200 hover:border-[#0B2553] bg-slate-50 aspect-[16/10] cursor-pointer shadow-2xs hover:shadow-md transition-all hover:scale-[1.02]"
               title="${escapeHtml(img.name || '')}"
             >
-              <img src="${img.url}" class="w-full h-full object-cover" loading="lazy" />
+              <img src="${img.url}" class="w-full h-full object-cover" loading="lazy" onerror="this.closest('[data-media-item]')?.remove()" />
               <div class="absolute inset-0 bg-[#0B2553]/0 group-hover:bg-[#0B2553]/20 transition-colors flex items-center justify-center">
                 <span class="opacity-0 group-hover:opacity-100 px-2.5 py-1 rounded-lg bg-white text-[#0B2553] text-[10px] font-bold shadow-sm transition-opacity">Select</span>
               </div>
@@ -1391,6 +1505,38 @@ import MainLayout from '../../layouts/MainLayout.astro';
         editorPreview?.classList.remove('hidden');
       });
 
+      const categoryInputEl = document.getElementById('blog-input-category') as HTMLInputElement | null;
+      const clearLabelBtn = document.getElementById('btn-clear-blog-label');
+
+      function syncLabelChipsUI() {
+        const rawVal = (categoryInputEl?.value || '').trim();
+        const query = rawVal.toLowerCase();
+        clearLabelBtn?.classList.toggle('hidden', !rawVal);
+
+        const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('#blog-label-chips button[data-label]'));
+        const hasExactMatch = chips.some((c) => (c.getAttribute('data-label') || '') === rawVal);
+
+        chips.forEach((chip) => {
+          const label = chip.getAttribute('data-label') || '';
+          const isSelected = label === rawVal;
+          const matchesFilter = !query || hasExactMatch || label.toLowerCase().includes(query);
+
+          chip.classList.toggle('hidden', !matchesFilter);
+          chip.classList.toggle('bg-[#0B2553]', isSelected);
+          chip.classList.toggle('text-white', isSelected);
+          chip.classList.toggle('border-[#0B2553]', isSelected);
+          chip.classList.toggle('bg-slate-50', !isSelected);
+          chip.classList.toggle('text-slate-600', !isSelected);
+          chip.classList.toggle('border-slate-200', !isSelected);
+        });
+      }
+
+      categoryInputEl?.addEventListener('input', syncLabelChipsUI);
+      clearLabelBtn?.addEventListener('click', () => {
+        if (categoryInputEl) categoryInputEl.value = '';
+        syncLabelChipsUI();
+      });
+
       // Save Blog Article (Create or Update)
       const btnSaveBlog = document.getElementById('btn-save-blog-screen');
       const btnSaveBlogText = document.getElementById('btn-save-blog-text');
@@ -1399,6 +1545,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
         const id = (document.getElementById('blog-input-id') as HTMLInputElement)?.value.trim();
         const title = (document.getElementById('blog-input-title') as HTMLInputElement)?.value.trim();
         const slug = (document.getElementById('blog-input-slug') as HTMLInputElement)?.value.trim();
+        const selectedCategory = categoryInputEl?.value.trim() || '';
         const author = (document.getElementById('blog-input-author') as HTMLInputElement)?.value.trim() || 'Unity Compass Team';
         const readTime = (document.getElementById('blog-input-readtime') as HTMLInputElement)?.value.trim() || '5 min read';
         const excerpt = (document.getElementById('blog-input-excerpt') as HTMLTextAreaElement)?.value.trim() || '';
@@ -1429,7 +1576,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
           const payload: any = {
             title,
             slug,
-            category: 'GovCon Advisory',
+            category: selectedCategory,
             author,
             readTime,
             excerpt,
@@ -1859,6 +2006,68 @@ import MainLayout from '../../layouts/MainLayout.astro';
       return cleanHtml ? [{ tag: 'HTML', html: cleanHtml, text: cleanHtml }] : [];
     }
 
+    function populateBlogLabelOptions(currentLabel = '') {
+      const inputEl = document.getElementById('blog-input-category') as HTMLInputElement | null;
+      const chipsWrap = document.getElementById('blog-label-chips');
+      const clearBtn = document.getElementById('btn-clear-blog-label');
+      if (!inputEl || !chipsWrap) return;
+
+      const existing = allBlogs
+        .map((b: any) => String(b.category || '').trim())
+        .filter(Boolean);
+      const uniqueLabels = Array.from(new Set(existing));
+      if (currentLabel && !uniqueLabels.includes(currentLabel)) {
+        uniqueLabels.unshift(currentLabel);
+      }
+
+      inputEl.value = currentLabel || '';
+      clearBtn?.classList.toggle('hidden', !currentLabel);
+      chipsWrap.innerHTML = '';
+
+      if (uniqueLabels.length === 0) {
+        chipsWrap.classList.add('hidden');
+        chipsWrap.classList.remove('flex');
+        inputEl.placeholder = 'Enter a label (e.g. AI & GovTech)';
+        return;
+      }
+
+      chipsWrap.classList.remove('hidden');
+      chipsWrap.classList.add('flex');
+      inputEl.placeholder = 'Type a new label or pick below...';
+
+      uniqueLabels.forEach((label) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-label', label);
+        const isSelected = label === currentLabel;
+        btn.className = `px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all cursor-pointer ${
+          isSelected
+            ? 'bg-[#0B2553] text-white border-[#0B2553]'
+            : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-[#0C487A] hover:text-[#0B2553]'
+        }`;
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          const next = inputEl.value.trim() === label ? '' : label;
+          inputEl.value = next;
+          inputEl.dispatchEvent(new Event('input'));
+        });
+        chipsWrap.appendChild(btn);
+      });
+    }
+
+    async function ensureBlogLabelsLoaded(currentLabel = '') {
+      if (allBlogs.length > 0) return;
+      try {
+        const res = await fetch('/api/admin/blogs');
+        const data = await res.json();
+        if (Array.isArray(data.blogs) && data.blogs.length > 0) {
+          allBlogs = data.blogs;
+          const activeVal = (document.getElementById('blog-input-category') as HTMLInputElement | null)?.value.trim() || currentLabel;
+          populateBlogLabelOptions(activeVal);
+        }
+      } catch {}
+    }
+
     function openBlogEditor(blogToEdit?: any) {
       const outletTitle = document.getElementById('outlet-view-title');
       const outletSubtitle = document.getElementById('outlet-view-subtitle');
@@ -1877,6 +2086,9 @@ import MainLayout from '../../layouts/MainLayout.astro';
       const tabWrite = document.getElementById('btn-editor-tab-write');
 
       if (blogToEdit) {
+        const existingLabel = String(blogToEdit.category || '').trim();
+        populateBlogLabelOptions(existingLabel);
+        ensureBlogLabelsLoaded(existingLabel);
         if (outletTitle) outletTitle.textContent = 'Edit Article';
         if (outletSubtitle) outletSubtitle.textContent = 'Compose and format your article.';
         if (idInput) idInput.value = blogToEdit.id || blogToEdit.slug || '';
@@ -1922,6 +2134,8 @@ import MainLayout from '../../layouts/MainLayout.astro';
           }
         }
       } else {
+        populateBlogLabelOptions('');
+        ensureBlogLabelsLoaded('');
         if (outletTitle) outletTitle.textContent = 'Write New Article';
         if (outletSubtitle) outletSubtitle.textContent = 'Compose and format your article.';
         if (idInput) idInput.value = '';
@@ -2279,6 +2493,21 @@ import MainLayout from '../../layouts/MainLayout.astro';
       font-family: monospace;
       font-size: 0.875em;
       color: #0B2553;
+    }
+
+    /* Hide site header & floating support widget on admin login screen */
+    body:has(#login-section:not(.hidden)) #main-header,
+    body:has(#login-section:not(.hidden)) #floating-support-hub {
+      display: none !important;
+    }
+
+    /* Keep autofilled inputs crisp white */
+    .admin-auth-input:-webkit-autofill,
+    .admin-auth-input:-webkit-autofill:hover,
+    .admin-auth-input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+      -webkit-text-fill-color: #0B2553 !important;
+      transition: background-color 5000s ease-in-out 0s;
     }
   </style>
 </MainLayout>

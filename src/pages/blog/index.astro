@@ -45,7 +45,7 @@ if (isSupabaseConfigured && supabase) {
   }
 }
 
-const categories = ['All', ...Array.from(new Set(blogPosts.map((p) => p.category)))];
+const categories = ['All', ...Array.from(new Set(blogPosts.map((p) => p.category).filter(Boolean)))];
 ---
 
 <MainLayout
@@ -217,10 +217,14 @@ const categories = ['All', ...Array.from(new Set(blogPosts.map((p) => p.category
 
               <!-- Meta Pill Row -->
               <div class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-3">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-50 text-[#FF3130] border border-red-100">
-                  {post.category}
-                </span>
-                <span>•</span>
+                {post.category && (
+                  <>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-50 text-[#FF3130] border border-red-100">
+                      {post.category}
+                    </span>
+                    <span>•</span>
+                  </>
+                )}
                 <span class="text-slate-500 font-medium">{post.readTime}</span>
               </div>
 

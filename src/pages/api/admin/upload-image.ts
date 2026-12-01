@@ -29,7 +29,7 @@ export const GET: APIRoute = async () => {
     if (error) throw error;
 
     const uploaded = (data || [])
-      .filter((file) => file.name && !file.name.startsWith('.'))
+      .filter((file) => file.name && !file.name.startsWith('.') && file.id !== null)
       .map((file) => {
         const { data: pub } = supabaseAdmin!.storage
           .from('blog-images')
@@ -41,16 +41,8 @@ export const GET: APIRoute = async () => {
         };
       });
 
-    // Merge uploaded with defaults (deduplicating by URL)
-    const combined = [...uploaded];
-    DEFAULT_MEDIA_LIBRARY.forEach((def) => {
-      if (!combined.some((item) => item.url === def.url || item.name === def.name)) {
-        combined.push(def);
-      }
-    });
-
     return new Response(
-      JSON.stringify({ images: combined }),
+      JSON.stringify({ images: uploaded }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
   } catch (err: any) {

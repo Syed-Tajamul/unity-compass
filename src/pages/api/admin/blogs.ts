@@ -52,7 +52,7 @@ export const POST: APIRoute = async ({ request }) => {
         date: body.date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
         author: body.author || 'Unity Compass Team',
         read_time: body.readTime || '5 min read',
-        category: body.category || 'GovCon Advisory',
+        category: body.category !== undefined ? String(body.category).trim() : '',
         excerpt: body.excerpt || '',
         image: body.image || 'https://papgpunctttqnlttycdd.supabase.co/storage/v1/object/public/blog-images/blog-1-growth.jpg',
         gallery_images: body.galleryImages || [],
@@ -100,7 +100,7 @@ export const PUT: APIRoute = async ({ request }) => {
     const updatePayload: Record<string, any> = {};
     if (updates.title) updatePayload.title = updates.title;
     if (updates.slug) updatePayload.slug = updates.slug;
-    if (updates.category) updatePayload.category = updates.category;
+    if (updates.category !== undefined) updatePayload.category = String(updates.category).trim();
     if (updates.author) updatePayload.author = updates.author;
     if (updates.readTime) updatePayload.read_time = updates.readTime;
     if (updates.excerpt !== undefined) updatePayload.excerpt = updates.excerpt;
