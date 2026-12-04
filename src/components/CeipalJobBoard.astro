@@ -15,9 +15,16 @@ import {
   initialCeipalJobs,
   availableStates,
   availableEmploymentTypes,
+  availableClearances,
+  getJobClearances,
   type CeipalJob,
 } from '../data/ceipalJobs';
 import { companyInfo } from '../data/company';
+
+const jobsWithClearances = initialCeipalJobs.map((j) => ({
+  ...j,
+  clearances: getJobClearances(j),
+}));
 
 // Top active state selections (prioritizing major GovCon corridors)
 const priorityStates = ['Maryland', 'Virginia', 'District of Columbia'];
@@ -56,8 +63,8 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
       </button>
     </div>
 
-    <!-- Row 2: 2 Executive Interactive Dropdown Filters -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <!-- Row 2: 3 Executive Interactive Dropdown Filters -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       
       <!-- Filter 1: State / Location -->
       <div class="custom-dropdown relative" data-filter="state">
@@ -118,6 +125,39 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
             >
               <span class="truncate">{t}</span>
               <svg class={`dropdown-check w-4 h-4 text-[#0C487A] shrink-0 ${t === 'All Employment Types' ? '' : 'hidden'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Filter 3: Security Clearance -->
+      <div class="custom-dropdown relative" data-filter="clearance">
+        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+          Security Clearance
+        </label>
+        <button
+          type="button"
+          class="dropdown-trigger w-full px-3.5 py-2.5 text-xs sm:text-sm rounded border border-slate-200 bg-slate-50/40 hover:bg-white text-[#0B2553] font-semibold text-left flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-[#0C487A] focus:border-[#0C487A] transition-all cursor-pointer"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+        >
+          <span class="dropdown-selected-label truncate">All Clearances</span>
+          <svg class="dropdown-chevron w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <!-- Floating Options Panel -->
+        <div class="dropdown-menu hidden absolute top-[calc(100%+6px)] left-0 right-0 bg-white border border-slate-200 rounded shadow-xl shadow-slate-900/10 p-1.5 z-50 max-h-60 overflow-y-auto space-y-0.5">
+          {availableClearances.map((c) => (
+            <button
+              type="button"
+              class={`dropdown-option w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#0C487A] hover:bg-blue-50/70 flex items-center justify-between text-left transition-colors cursor-pointer ${c === 'All Clearances' ? 'bg-blue-50/50 text-[#0C487A]' : ''}`}
+              data-value={c === 'All Clearances' ? '' : c}
+            >
+              <span class="truncate">{c}</span>
+              <svg class={`dropdown-check w-4 h-4 text-[#0C487A] shrink-0 ${c === 'All Clearances' ? '' : 'hidden'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
               </svg>
             </button>
@@ -351,12 +391,14 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
 </style>
 
 <!-- Inlined Initial Dataset so client renders instantly without waiting for network -->
-<script define:vars={{ initialJobs: initialCeipalJobs }}>
+<script define:vars={{ initialJobs: jobsWithClearances }}>
   window.__INITIAL_CEIPAL_JOBS__ = initialJobs;
 </script>
 
 <!-- Master Client Controller: Search, Custom Filter Dropdowns, Pagination, Modal & Viewport Reveal -->
 <script>
+  import { CLEARANCE_ORDER, getJobClearances } from '../data/ceipalJobs';
+
   interface Job {
     id: string;
     jobCode: string;
@@ -368,6 +410,7 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
     experience: string;
     payRate: string;
     skills: string[];
+    clearances?: string[];
     summary: string;
     fullDescription: string;
     postedDate: string;
@@ -391,6 +434,7 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
     keyword: '',
     state: '',
     type: '',
+    clearance: '',
   };
 
   // DOM Elements
@@ -431,7 +475,6 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
       const menu = wrapper.querySelector<HTMLElement>('.dropdown-menu');
       const chevron = wrapper.querySelector<SVGElement>('.dropdown-chevron');
       const label = wrapper.querySelector<HTMLElement>('.dropdown-selected-label');
-      const options = wrapper.querySelectorAll<HTMLButtonElement>('.dropdown-option');
 
       if (!triggerBtn || !menu || !filterKey) return;
 
@@ -450,40 +493,42 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
         }
       });
 
-      // Option selection
-      options.forEach((opt) => {
-        opt.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const val = opt.getAttribute('data-value') || '';
-          const optText = opt.querySelector('span')?.textContent || '';
+      // Option selection via event delegation (supports live-updated options)
+      menu.addEventListener('click', (e) => {
+        const opt = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.dropdown-option');
+        if (!opt) return;
+        e.stopPropagation();
 
-          activeFilters[filterKey] = val;
+        const val = opt.getAttribute('data-value') || '';
+        const optText = opt.querySelector('span')?.textContent || '';
 
-          // Update trigger label
-          if (label) label.textContent = optText;
+        activeFilters[filterKey] = val;
 
-          // Update checkmark state
-          options.forEach((o) => {
-            const isSelected = o === opt;
-            const check = o.querySelector('.dropdown-check');
-            if (isSelected) {
-              o.classList.add('bg-blue-50/50', 'text-[#0C487A]');
-              check?.classList.remove('hidden');
-            } else {
-              o.classList.remove('bg-blue-50/50', 'text-[#0C487A]');
-              check?.classList.add('hidden');
-            }
-          });
+        // Update trigger label
+        if (label) label.textContent = optText;
 
-          // Close menu
-          menu.classList.add('hidden');
-          chevron?.classList.remove('rotate-180');
-          triggerBtn.setAttribute('aria-expanded', 'false');
-
-          // Trigger reactive re-render
-          currentPage = 1;
-          renderJobs();
+        // Update checkmark state
+        const options = menu.querySelectorAll<HTMLButtonElement>('.dropdown-option');
+        options.forEach((o) => {
+          const isSelected = o === opt;
+          const check = o.querySelector('.dropdown-check');
+          if (isSelected) {
+            o.classList.add('bg-blue-50/50', 'text-[#0C487A]');
+            check?.classList.remove('hidden');
+          } else {
+            o.classList.remove('bg-blue-50/50', 'text-[#0C487A]');
+            check?.classList.add('hidden');
+          }
         });
+
+        // Close menu
+        menu.classList.add('hidden');
+        chevron?.classList.remove('rotate-180');
+        triggerBtn.setAttribute('aria-expanded', 'false');
+
+        // Trigger reactive re-render
+        currentPage = 1;
+        renderJobs();
       });
     });
 
@@ -506,6 +551,7 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
     const q = (searchInput?.value || '').trim().toLowerCase();
     const st = activeFilters.state;
     const typ = activeFilters.type;
+    const clr = activeFilters.clearance;
 
     return jobsData.filter((j) => {
       // Keyword Match (Title, Code, Location, Skills, Description)
@@ -523,6 +569,9 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
 
       // Type Filter
       if (typ && !j.employmentType.toLowerCase().includes(typ.toLowerCase())) return false;
+
+      // Clearance Filter
+      if (clr && !getJobClearances(j).includes(clr as any)) return false;
 
       return true;
     });
@@ -818,7 +867,8 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
     const hasActiveFilters = Boolean(
       (searchInput?.value || '').trim() ||
       activeFilters.state ||
-      activeFilters.type
+      activeFilters.type ||
+      activeFilters.clearance
     );
 
     if (filterActionsBar) filterActionsBar.classList.toggle('hidden', !hasActiveFilters);
@@ -1242,6 +1292,7 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
     activeFilters.keyword = '';
     activeFilters.state = '';
     activeFilters.type = '';
+    activeFilters.clearance = '';
 
     // Reset dropdown trigger labels and active options
     document.querySelectorAll<HTMLElement>('.custom-dropdown').forEach((wrapper) => {
@@ -1252,6 +1303,7 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
       let defaultLabel = 'All Options';
       if (filterKey === 'state') defaultLabel = 'All States';
       if (filterKey === 'type') defaultLabel = 'All Employment Types';
+      if (filterKey === 'clearance') defaultLabel = 'All Clearances';
 
       if (label) label.textContent = defaultLabel;
 
@@ -1288,6 +1340,79 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
   setupCustomDropdowns();
   renderJobs();
 
+  // Rebuild State, Employment Type, and Clearance dropdowns from live jobsData
+  function refreshDropdownOptions() {
+    const priorityStates = ['Maryland', 'Virginia', 'District of Columbia'];
+    const rawStates = Array.from(
+      new Set(
+        jobsData.flatMap((j) =>
+          (j.state || '')
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean)
+        )
+      )
+    ).sort();
+    const sortedStates = [
+      'All States',
+      ...priorityStates.filter((s) => rawStates.includes(s)),
+      ...rawStates.filter((s) => !priorityStates.includes(s)),
+    ];
+
+    const empTypes = [
+      'All Employment Types',
+      ...Array.from(
+        new Set(jobsData.map((j) => (j.employmentType || '').trim()).filter(Boolean))
+      ).sort(),
+    ];
+
+    const foundClearances = new Set(jobsData.flatMap((j) => getJobClearances(j)));
+    const clearances = [
+      'All Clearances',
+      ...CLEARANCE_ORDER.filter((c) => foundClearances.has(c)),
+    ];
+
+    const optionsByFilter: Record<'state' | 'type' | 'clearance', { defaultLabel: string; items: string[] }> = {
+      state: { defaultLabel: 'All States', items: sortedStates },
+      type: { defaultLabel: 'All Employment Types', items: empTypes },
+      clearance: { defaultLabel: 'All Clearances', items: clearances },
+    };
+
+    (Object.keys(optionsByFilter) as Array<'state' | 'type' | 'clearance'>).forEach((key) => {
+      const wrapper = document.querySelector<HTMLElement>(`.custom-dropdown[data-filter="${key}"]`);
+      const menu = wrapper?.querySelector<HTMLElement>('.dropdown-menu');
+      const labelEl = wrapper?.querySelector<HTMLElement>('.dropdown-selected-label');
+      if (!menu) return;
+
+      const { defaultLabel, items } = optionsByFilter[key];
+      const currentVal = activeFilters[key];
+      const hasCurrent = !currentVal || items.includes(currentVal);
+      if (!hasCurrent) {
+        activeFilters[key] = '';
+        if (labelEl) labelEl.textContent = defaultLabel;
+      }
+
+      menu.innerHTML = items
+        .map((item) => {
+          const val = item === defaultLabel ? '' : item;
+          const isSelected = val === activeFilters[key];
+          return `
+            <button
+              type="button"
+              class="dropdown-option w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#0C487A] hover:bg-blue-50/70 flex items-center justify-between text-left transition-colors cursor-pointer ${isSelected ? 'bg-blue-50/50 text-[#0C487A]' : ''}"
+              data-value="${escapeHtml(val)}"
+            >
+              <span class="truncate">${escapeHtml(item)}</span>
+              <svg class="dropdown-check w-4 h-4 text-[#0C487A] shrink-0 ${isSelected ? '' : 'hidden'}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          `;
+        })
+        .join('');
+    });
+  }
+
   // Background hydration: Fetch fresh live requisitions from Ceipal endpoint
   // to ensure any new positions added by recruiters update seamlessly
   (async function hydrateLiveJobs() {
@@ -1298,6 +1423,7 @@ const sortedStates = ['All States', ...priorityStates, ...otherStates];
         if (payload.success && Array.isArray(payload.jobs) && payload.jobs.length > 0) {
           jobsData.length = 0;
           jobsData.push(...payload.jobs);
+          refreshDropdownOptions();
           renderJobs();
         }
       }

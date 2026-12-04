@@ -1599,3 +1599,45 @@ export const availableEmploymentTypes = [
     new Set(initialCeipalJobs.map((j) => j.employmentType.trim()).filter(Boolean))
   ).sort()
 ];
+
+export const CLEARANCE_ORDER = [
+  'TS/SCI w/ Polygraph',
+  'TS/SCI',
+  'Public Trust',
+] as const;
+
+export type ClearanceLevel = (typeof CLEARANCE_ORDER)[number];
+
+/**
+ * Extracts normalized security clearance levels from a job's description and skills.
+ * Keeps TS/SCI w/ Polygraph separate from TS/SCI, and supports "Secret or Top Secret" multi-tagging.
+ */
+export function getJobClearances(
+  job: Pick<CeipalJob, 'fullDescription' | 'skills'>
+): ClearanceLevel[] {
+  const plainDesc = job.fullDescription.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+  const text = `${plainDesc} ${job.skills.join(' ')}`.toLowerCase();
+
+  const hasTsSci =
+    /ts\s*\/\s*s?csi|ts\s*\/\s*sci|top\s+secret\s*\/\s*sci|top\s+secret\s+with\s+sci/.test(text);
+  const hasPoly = /\bpoly(graph)?\b/.test(text);
+
+  if (hasTsSci) {
+    return [hasPoly ? 'TS/SCI w/ Polygraph' : 'TS/SCI'];
+  }
+
+  if (/\bpublic\s+trust\b/.test(text)) {
+    return ['Public Trust'];
+  }
+
+  return [];
+}
+
+const foundClearances = new Set<ClearanceLevel>(
+  initialCeipalJobs.flatMap((job) => getJobClearances(job))
+);
+
+export const availableClearances = [
+  'All Clearances',
+  ...CLEARANCE_ORDER.filter((c) => foundClearances.has(c)),
+];
