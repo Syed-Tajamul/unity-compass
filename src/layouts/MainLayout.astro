@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import AnimatedCursor from '../components/AnimatedCursor.astro';
 import FloatingContactWidget from '../components/FloatingContactWidget.astro';
 import Toast from '../components/Toast.astro';
-import Analytics from '@vercel/analytics/astro';
+
 import { companyInfo } from '../data/company';
 import '../styles/global.css';
 
@@ -20,7 +20,7 @@ const {
   title = 'Unity Compass | Government Contracting Consulting & Staffing',
   description = 'Unity Compass delivers strategic proposal development, OASIS+ readiness support, security-cleared recruitment, staffing solutions, and IT consulting to help federal contractors and commercial firms win and perform.',
   ogImage = '/images/Green-Minimal-Travel-Business-Logo.png',
-  canonicalUrl = Astro.url.href,
+  canonicalUrl = new URL(Astro.url.pathname, Astro.site).href,
   hideFooter = false,
 } = Astro.props;
 
@@ -74,6 +74,7 @@ const schemaOrg = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    {Astro.url.pathname.startsWith('/admin') && <meta name="robots" content="noindex,nofollow" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -133,8 +134,8 @@ const schemaOrg = {
     <!-- Global Executive Dismissible Toaster -->
     <Toast />
 
-    <!-- Vercel Web Analytics -->
-    <Analytics />
+
+
 
     <!-- Global Motion & Universal Section Gradient Controller -->
     <script>

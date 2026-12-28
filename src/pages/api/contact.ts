@@ -58,12 +58,12 @@ export const POST: APIRoute = async ({ request }) => {
         .single();
 
       if (error) {
-        console.error('[Supabase Contact Error]:', error);
+        return Response.json({ error:'Unable to save the submission. Please contact us by email.' }, { status:503 });
       } else {
         insertedId = data?.id;
       }
     } else {
-      console.log('[Contact API (Mock Mode)] Submission received for:', email);
+      return Response.json({ error:'Submissions are temporarily unavailable. Please contact us by email.' }, { status:503 });
     }
 
     // 2. Dispatch email notification to admin via Resend

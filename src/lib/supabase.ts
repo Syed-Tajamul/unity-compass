@@ -23,7 +23,7 @@ function getEnv(key: string, fallback = ''): string {
 
 const supabaseUrl = getEnv('PUBLIC_SUPABASE_URL');
 const supabaseAnonKey = getEnv('PUBLIC_SUPABASE_ANON_KEY');
-const supabaseServiceKey = getEnv('SUPABASE_SERVICE_ROLE_KEY') || supabaseAnonKey;
+const supabaseServiceKey = getEnv('SUPABASE_SERVICE_ROLE_KEY');
 
 export const isSupabaseConfigured = Boolean(
   supabaseUrl && supabaseAnonKey && !supabaseUrl.includes('placeholder')
@@ -37,7 +37,7 @@ export const supabase = isSupabaseConfigured
   : null;
 
 // Server-side Elevated Supabase Admin Instance
-export const supabaseAdmin = isSupabaseConfigured
+export const supabaseAdmin = isSupabaseConfigured && supabaseServiceKey
   ? createClient(supabaseUrl, supabaseServiceKey, {
       auth: { persistSession: false },
     })

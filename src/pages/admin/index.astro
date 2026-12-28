@@ -1,4 +1,5 @@
 ---
+export const prerender = true;
 /**
  * index.astro - Unity Compass Executive Admin Management Console
  * 
@@ -906,11 +907,11 @@ import MainLayout from '../../layouts/MainLayout.astro';
                 </li>
                 <li class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60">
                   <span class="font-bold text-[#0B2553]">Admin Notification Email:</span>
-                  <span class="text-slate-800 font-mono">syedtawseef0@gmail.com</span>
+                  <span class="text-slate-800 font-mono">Server settings</span>
                 </li>
                 <li class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60">
                   <span class="font-bold text-[#0B2553]">Resend Dispatch API:</span>
-                  <span class="text-emerald-700 font-bold">Configured ✓</span>
+                  <span class="text-emerald-700 font-bold">Check delivery</span>
                 </li>
               </ul>
             </div>
@@ -1035,7 +1036,6 @@ import MainLayout from '../../layouts/MainLayout.astro';
   <!-- SCRIPTS: AUTH, OUTLET NAVIGATION & LIVE DATA FETCH                        -->
   <!-- ========================================================================= -->
   <script>
-    const AUTH_KEY = 'uc_admin_token';
     let allInquiries: any[] = [];
     let allBlogs: any[] = [];
     let availableImages: any[] = [];
@@ -1142,9 +1142,10 @@ import MainLayout from '../../layouts/MainLayout.astro';
         eyeClosedIcon?.classList.toggle('hidden', !isHidden);
       });
 
-      function checkAuth() {
-        const token = localStorage.getItem(AUTH_KEY);
-        if (token === 'uc_admin_session_auth_v1' || token === 'valid_admin_session') {
+      async function checkAuth() {
+        const active = await fetch('/api/admin/session', {cache:'no-store'})
+          .then(r => r.ok ? r.json() : null).then(data => !!data?.active).catch(() => false);
+        if (active) {
           loginSection?.classList.add('hidden');
           dashboardSection?.classList.remove('hidden');
           document.body.style.overflow = 'hidden';
@@ -1183,7 +1184,6 @@ import MainLayout from '../../layouts/MainLayout.astro';
           const data = await res.json();
 
           if (res.ok && data.success) {
-            localStorage.setItem(AUTH_KEY, data.token || 'uc_admin_session_auth_v1');
             loginError?.classList.add('hidden');
             checkAuth();
           } else {
@@ -1205,8 +1205,9 @@ import MainLayout from '../../layouts/MainLayout.astro';
         }
       });
 
-      logoutBtn?.addEventListener('click', () => {
-        localStorage.removeItem(AUTH_KEY);
+      logoutBtn?.addEventListener('click', async () => {
+        const out = await fetch('/api/admin/session', {method:'DELETE'}).catch(()=>null);
+        if (!out?.ok) { alert('Sign-out failed. Please retry.'); return; }
         document.body.style.overflow = '';
         checkAuth();
       });

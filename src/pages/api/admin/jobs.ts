@@ -1,10 +1,11 @@
+import { adminOnly } from '../../../lib/admin-session';
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase';
 import { jobPositions as fallbackPositions } from '../../../data/jobs';
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = adminOnly(async () => {
   if (!isSupabaseConfigured || !supabaseAdmin) {
     return new Response(
       JSON.stringify({ jobs: fallbackPositions, mocked: true }),
@@ -30,9 +31,9 @@ export const GET: APIRoute = async () => {
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
-};
+});
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = adminOnly(async ({ request }) => {
   if (!isSupabaseConfigured || !supabaseAdmin) {
     return new Response(
       JSON.stringify({ success: true, mocked: true, message: 'Job created in mock mode.' }),
@@ -75,9 +76,9 @@ export const POST: APIRoute = async ({ request }) => {
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
-};
+});
 
-export const PATCH: APIRoute = async ({ request }) => {
+export const PATCH: APIRoute = adminOnly(async ({ request }) => {
   if (!isSupabaseConfigured || !supabaseAdmin) {
     return new Response(
       JSON.stringify({ success: true, mocked: true }),
@@ -106,5 +107,5 @@ export const PATCH: APIRoute = async ({ request }) => {
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
-};
+});
 

@@ -4,10 +4,10 @@ import { initialCeipalJobs, ceipalJobCodeToPortalId, type CeipalJob } from '../.
 export const prerender = false;
 
 const CANDIDATE_PORTAL_URL = 'https://candidateportal.ceipal.com/api/jobs/getJobsList/1';
-const CANDIDATE_PORTAL_COMPANY_ID = 'IBNJ4YiY3l5nfn1U2E-wp0CzF4-Gh0pFXtDcBBYKhGU';
+const CANDIDATE_PORTAL_COMPANY_ID = process.env.CANDIDATE_PORTAL_COMPANY_ID || '';
 
-const CEIPAL_API_KEY = 'Y2NIOHdvenVQZXNtcndHV0RIZWlSQT09';
-const CEIPAL_CP_ID = 'Z3RkUkt2OXZJVld2MjFpOVRSTXoxZz09';
+const CEIPAL_API_KEY = process.env.CEIPAL_API_KEY || '';
+const CEIPAL_CP_ID = process.env.CEIPAL_CP_ID || '';
 
 function decodeHtmlEntities(str: string): string {
   if (!str) return '';
@@ -136,6 +136,7 @@ export const GET: APIRoute = async () => {
     // This directly returns each job's candidateportal `id`.
     // When ANY new job is posted tomorrow in Ceipal, it is fetched live here
     // and its applyUrl points straight to https://candidateportal.ceipal.com/job-details/{id}.
+    if (!CANDIDATE_PORTAL_COMPANY_ID) throw new Error("Portal ID not configured");
     const portalResponse = await fetch(CANDIDATE_PORTAL_URL, {
       method: 'POST',
       headers: {
@@ -207,13 +208,14 @@ export const GET: APIRoute = async () => {
       }
     }
   } catch (err) {
-    console.warn('Candidate portal direct fetch unavailable, falling back to ATS feed:', err);
+    console.warn('Using the alternate jobs feed.');
   }
 
   // --------------------------------------------------------------------------
   // 2. SECONDARY STRATEGY: Ceipal ATS Widget API Fallback with code-to-portal map
   // --------------------------------------------------------------------------
   try {
+    if (!CEIPAL_API_KEY || !CEIPAL_CP_ID) throw new Error("ATS not configured");
     const atsResponse = await fetch(
       `https://careerapi.ceipal.com/${CEIPAL_API_KEY}/CareerPortalJobPostings/?page=1`,
       {
@@ -275,7 +277,7 @@ export const GET: APIRoute = async () => {
       }
     }
   } catch (err) {
-    console.error('ATS fallback failed:', err);
+    console.warn('Using the bundled job list.');
   }
 
   // --------------------------------------------------------------------------

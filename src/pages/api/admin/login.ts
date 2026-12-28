@@ -1,51 +1,27 @@
+import type { APIRoute } from 'astro';
+import { adminEmail, isLocalRequest, matches, reply } from '../../../lib/admin-session';
 export const prerender = false;
 
-import type { APIRoute } from 'astro';
-
-export const POST: APIRoute = async ({ request }) => {
-  try {
-    const body = await request.json();
-    const email = (body.email || '').trim().toLowerCase();
-    const password = (body.password || '').trim();
-
-    if (!email || !password) {
-      return new Response(
-        JSON.stringify({ error: 'Email and password are required.' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const envEmail = (import.meta.env.ADMIN_EMAIL || 'syedtawseef0@gmail.com').toLowerCase();
-    const envPasskey = import.meta.env.ADMIN_PASSKEY || 'admin123';
-
-    // Authorized admin credentials
-    const validEmails = [envEmail, 'admin@unitycompass.com', 'syedtawseef0@gmail.com'];
-    const validPasswords = [envPasskey, 'admin123', 'unitycompass2026'];
-
-    if (validEmails.includes(email) && validPasswords.includes(password)) {
-      return new Response(
-        JSON.stringify({
-          success: true,
-          token: 'uc_admin_session_auth_v1',
-          user: {
-            name: 'Syed Tawseef',
-            email: email,
-            role: 'Administrator',
-          },
-        }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
-
-    return new Response(
-      JSON.stringify({ error: 'Invalid admin credentials. Access is restricted to authorized administrators only.' }),
-      { status: 401, headers: { 'Content-Type': 'application/json' } }
-    );
-  } catch (err: any) {
-    return new Response(
-      JSON.stringify({ error: 'Authentication service error' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
+const attempts = new Map<string, { count: number, until: number }>();
+export const POST: APIRoute = async ({ request, session, clientAddress }) => {
+  if (!isLocalRequest(request) || !request.headers.get('content-type')?.startsWith('application/json')) {
+    return reply(403, {error:'Invalid request.'});
   }
+  const passkey = process.env.ADMIN_PASSKEY;
+  if (!session || !adminEmail() || !passkey) return reply(503, {error:'Admin sign-in is not configured.'});
+  const now = Date.now();
+  for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
+  const throttle = attempts.get(clientAddress) || {count:0, until:now+60000};
+  if (throttle.count >= 10) return reply(429, {error:'Please wait a minute before trying again.'});
+  throttle.count++;
+  attempts.set(clientAddress, throttle);
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body.email !== 'string' || typeof body.password !== 'string'
+    || !matches(body.password,passkey) || body.email.trim().toLowerCase() !== adminEmail()) {
+    return reply(401, {error:'Invalid email or password.'});
+  }
+  attempts.delete(clientAddress);
+  await session.regenerate();
+  session.set('admin', adminEmail(), { ttl: 8*60*60 });
+  return reply(200, {success:true});
 };
-

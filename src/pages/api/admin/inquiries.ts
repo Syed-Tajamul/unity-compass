@@ -1,9 +1,10 @@
+import { adminOnly } from '../../../lib/admin-session';
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase';
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = adminOnly(async () => {
   if (!isSupabaseConfigured || !supabaseAdmin) {
     // Return sample/mock data if Supabase is not yet connected
     return new Response(
@@ -52,9 +53,9 @@ export const GET: APIRoute = async () => {
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
-};
+});
 
-export const PATCH: APIRoute = async ({ request }) => {
+export const PATCH: APIRoute = adminOnly(async ({ request }) => {
   if (!isSupabaseConfigured || !supabaseAdmin) {
     return new Response(
       JSON.stringify({ success: true, mocked: true }),
@@ -90,5 +91,5 @@ export const PATCH: APIRoute = async ({ request }) => {
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
-};
+});
 

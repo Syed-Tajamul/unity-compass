@@ -1,0 +1,42 @@
+name: Hostinger build and smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:deployment
+      - name: Package a manual fallback from tracked source only
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git archive --format=zip --output=Unity-Compass-Hostinger.zip HEAD \
+            astro.config.mjs package.json package-lock.json prepare-hostinger.mjs \
+            server.js tailwind.config.mjs scripts/check-deployment.mjs public src
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: Unity-Compass-Hostinger.zip
+          archive: false
+          retention-days: 7
+          if-no-files-found: error

@@ -4,7 +4,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Supabase](https://img.shields.io/badge/Supabase-Backend-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
-[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Hostinger](https://img.shields.io/badge/Hostinger-Node.js_24-673DE6?style=for-the-badge)](https://unitycompass.com/)
 [![License](https://img.shields.io/badge/License-Proprietary-0C487A?style=for-the-badge)](LICENSE)
 
 > **Live Production URL:** [https://unitycompass.com](https://unitycompass.com)  
@@ -67,7 +67,7 @@ unity-compass/
 │   ├── layouts/
 │   │   └── MainLayout.astro           # Meta SEO, OpenGraph, JSON-LD Schema.org, global fonts
 │   ├── lib/
-│   │   └── supabaseClient.ts          # Authenticated Supabase database connection
+│   │   └── supabase.ts          # Authenticated Supabase database connection
 │   ├── pages/
 │   │   ├── index.astro                # Modernized Corporate Homepage
 │   │   ├── about-us.astro             # Corporate Overview, Leadership, Standards, Values
@@ -87,12 +87,12 @@ unity-compass/
 │   │   ├── admin/
 │   │   │   └── index.astro            # Secure internal dashboard
 │   │   └── api/
-│   │       ├── contact.ts             # Serverless consultation inquiry endpoint
+│   │       ├── contact.ts             # Node.js consultation inquiry endpoint
 │   │       ├── careers/               # Job application submission handlers
 │   │       └── cron/                  # Scheduled sync tasks
 │   └── styles/
 │       └── global.css                 # Custom keyframes, typography rules & design tokens
-├── astro.config.mjs                   # Astro 5 configuration with Vercel adapter & Sitemap
+├── astro.config.mjs                   # Astro 5 configuration with Node adapter and sitemap
 ├── tailwind.config.mjs                # Brand color tokens, shadow elevations & fonts
 ├── tsconfig.json                      # Strict TypeScript compiler options
 └── package.json
@@ -104,12 +104,12 @@ unity-compass/
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| **Core Framework** | [Astro 5.4](https://astro.build/) | Static site generation (SSG) with serverless API routes |
+| **Core Framework** | [Astro 5](https://astro.build/) | Prerendered pages with server-rendered routes and APIs |
 | **Styling & Design** | [Tailwind CSS 3.4](https://tailwindcss.com/) | Utility-first styling with unified design tokens |
 | **Language** | [TypeScript](https://www.typescriptlang.org/) | Type safety across components, models, and data sets |
 | **Database & API** | [Supabase](https://supabase.com/) | Real-time storage for career postings and blog articles |
 | **Icons** | Inlined Lucide SVGs | Zero bundle bloat, hardware-accelerated icon rendering |
-| **Deployment** | [Vercel](https://vercel.com/) | Edge network delivery with `@astrojs/vercel` adapter |
+| **Deployment** | [Hostinger](https://www.hostinger.com/) | Standalone Node.js app with `@astrojs/node` |
 | **SEO & Structured Data** | Schema.org JSON-LD | Rich search results for Organization, JobPosting & Blog |
 
 ---
@@ -159,59 +159,44 @@ The visual design system reflects a premier federal consultancy: calm authority,
 
 ## 6. Getting Started & Development
 
-### Prerequisites
-- **Node.js**: `v18.20.0` or higher (tested on Node `v20.x` & `v22.x`)
-- **Package Manager**: `pnpm` (recommended), `npm`, or `yarn`
+### Local development
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/unitycompassLLC/-first-Repository.git
+Use Node.js 24 and npm. Run the following commands from a new checkout.
+
+```sh
+git clone https://github.com/Syed-Tajamul/unity-compass.git
 cd unity-compass
-```
-
-### 2. Install Dependencies
-```bash
-# Using pnpm (recommended)
-pnpm install
-
-# Or using npm
-npm install
-```
-
-### 3. Configure Environment Variables
-Create a `.env` file in the project root:
-```env
-# Supabase Configuration
-PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
-
-# Site Configuration
-PUBLIC_SITE_URL=https://unitycompass.com
-```
-
-### 4. Run Development Server
-```bash
-pnpm dev
-# or
+npm ci
 npm run dev
 ```
-Navigate to [http://localhost:4321](http://localhost:4321) to inspect the site.
 
-### 5. Production Build & Verification
-```bash
-pnpm build
-# or
+Use [localhost:4321](http://localhost:4321) for development. For integrations, copy `.env.example` to a private `.env` and use test credentials. Keep real production values in the hosting dashboard. The admin login needs both an email and a passkey. `ADMIN_EMAIL` also receives notifications. Verify the sender with Resend and test delivery separately. Jobs can show bundled listings when the CEIPAL feed is unavailable.
+
+### Verify the production build
+
+```sh
 npm run build
+npm run test:deployment
+npm start
 ```
-Generates production-optimized server and static assets into `.vercel/output` and `dist/`.
 
-To preview the build locally:
-```bash
-pnpm preview
-# or
-npm run preview
-```
+The test starts a temporary local server and checks pages, sitemaps, a WordPress redirect and signed-out admin responses. Run it on a clean build without production credentials. The standalone server reads runtime settings from the process environment. Use `node --env-file=.env server.js` to load a local test file explicitly.
+
+### Hostinger production
+
+In the existing web app dashboard, select **⋮ beside Redeploy → Deploy from Git**. The owner must authorize the Hostinger GitHub app for this repository. Choose the original repository and branch `main`, keep the existing environment variables, and enable auto-deployment. Check that the destination is `unitycompass.com`. Review pull request preview settings before connecting a public repository. Keep production credentials out of preview builds.
+
+| Setting | Value |
+| --- | --- |
+| Framework and runtime | Astro, Node.js 24.x |
+| Root and package manager | `./`, npm |
+| Build and output directory | `npm run build`, `dist` |
+| Entry file | `server.js` |
+| Start command if requested | `npm start` |
+
+The build checks for the client homepage and server entry, then prepares the launcher under `dist`. The Vercel adapter is selected only when `VERCEL=1`. Use Hostinger for production administration. Vercel's in-memory preview sessions may reset between requests.
+
+GitHub Actions builds and tests pull requests and pushes to `main` without hosting credentials. Hostinger triggers independently once connected. Wait for checks on a pull request before merging to catch errors before deployment. Successful main runs provide a manual source ZIP for seven days. To recover a failed release, use **Web app → Deployments → Roll back** to the last working version and fix or revert the change in Git. Verify both domains, blog, careers, contact and admin after each release.
 
 ---
 

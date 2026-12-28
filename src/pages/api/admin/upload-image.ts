@@ -1,3 +1,4 @@
+import { adminOnly } from '../../../lib/admin-session';
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
@@ -13,7 +14,7 @@ const DEFAULT_MEDIA_LIBRARY = [
   { name: 'blog-6-year-in-review.jpg', url: 'https://papgpunctttqnlttycdd.supabase.co/storage/v1/object/public/blog-images/blog-6-year-in-review.jpg' },
 ];
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = adminOnly(async () => {
   if (!isSupabaseConfigured || !supabaseAdmin) {
     return new Response(
       JSON.stringify({ images: DEFAULT_MEDIA_LIBRARY }),
@@ -51,9 +52,9 @@ export const GET: APIRoute = async () => {
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
   }
-};
+});
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = adminOnly(async ({ request }) => {
   if (!isSupabaseConfigured || !supabaseAdmin) {
     return new Response(
       JSON.stringify({ error: 'Supabase storage is not configured.' }),
@@ -113,5 +114,5 @@ export const POST: APIRoute = async ({ request }) => {
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
-};
+});
 

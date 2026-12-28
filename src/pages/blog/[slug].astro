@@ -28,6 +28,7 @@ if (isSupabaseConfigured && supabase && slug) {
       .from('blogs')
       .select('*')
       .eq('slug', slug)
+      .eq('is_published', true)
       .single();
 
     if (!error && dbPost) {

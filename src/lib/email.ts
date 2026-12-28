@@ -29,9 +29,9 @@ async function callResendApi(payload: {
   html: string;
 }) {
   const apiKey = getEnv('RESEND_API_KEY');
-  if (!apiKey || apiKey.includes('placeholder')) {
-    console.warn('[Email] RESEND_API_KEY not configured. Mocking notification for:', payload.to);
-    return { success: true, mocked: true };
+  if (!apiKey || apiKey.includes('placeholder') || !payload.to[0] || !payload.from) {
+    console.warn('Notification delivery is not configured.');
+    return { success: false, skipped: true };
   }
 
   try {
@@ -66,8 +66,8 @@ export async function sendContactNotification(data: {
   phone: string;
   message: string;
 }) {
-  const adminEmail = getEnv('ADMIN_EMAIL', 'syedtawseef0@gmail.com');
-  const fromEmail = getEnv('FROM_EMAIL', 'Unity Compass <onboarding@resend.dev>');
+  const adminEmail = getEnv('ADMIN_EMAIL');
+  const fromEmail = getEnv('FROM_EMAIL');
 
   return callResendApi({
     from: fromEmail,
@@ -118,8 +118,8 @@ export async function sendJobApplicationNotification(data: {
   jobTitle: string;
   resumeUrl: string;
 }) {
-  const adminEmail = getEnv('ADMIN_EMAIL', 'syedtawseef0@gmail.com');
-  const fromEmail = getEnv('FROM_EMAIL', 'Unity Compass <onboarding@resend.dev>');
+  const adminEmail = getEnv('ADMIN_EMAIL');
+  const fromEmail = getEnv('FROM_EMAIL');
 
   return callResendApi({
     from: fromEmail,

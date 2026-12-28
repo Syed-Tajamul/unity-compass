@@ -92,10 +92,10 @@ export const POST: APIRoute = async ({ request }) => {
         });
 
       if (dbError) {
-        console.error('[Supabase DB Application Error]:', dbError);
+        return Response.json({ error:'Unable to save the submission. Please contact us by email.' }, { status:503 });
       }
     } else {
-      console.log('[Careers API (Mock Mode)] Application received for:', name, 'Job:', jobTitle);
+      return Response.json({ error:'Submissions are temporarily unavailable. Please contact us by email.' }, { status:503 });
     }
 
     // 3. Dispatch notification email to admin via Resend
