@@ -13,6 +13,7 @@
  */
 export const prerender = false;
 
+import { companyInfo } from '../../data/company';
 import MainLayout from '../../layouts/MainLayout.astro';
 import WaveDivider from '../../components/WaveDivider.astro';
 import { blogPosts as fallbackBlogPosts, type BlogPost } from '../../data/blogPosts';
@@ -271,7 +272,9 @@ function formatRichText(str?: string): string {
             </p>
           </div>
           <a
-            href="/contact"
+            href={companyInfo.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             class="group shrink-0 inline-flex items-center justify-between gap-3 pl-5 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#FF3130] hover:bg-[#E02625] shadow-lg shadow-[#FF3130]/30 active:scale-[0.98] transition-all cursor-pointer"
           >
             <span>Book Consultation</span>

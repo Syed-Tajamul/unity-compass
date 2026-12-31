@@ -75,7 +75,9 @@ import { companyInfo } from '../data/company';
         >
           <!-- Primary CTA: Gradient Pill with Circular Arrow Badge -->
           <a
-            href="/contact"
+            href={companyInfo.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             id="hero-btn-book"
             class="hero-cta-btn hero-cta-btn-1 group relative inline-flex items-center justify-between gap-4 pl-6 pr-2 py-2 rounded-full bg-gradient-to-r from-[#FF3130] via-[#E02625] to-[#1E40AF] bg-[length:200%_auto] hover:bg-right text-white text-sm sm:text-base font-bold shadow-[0_10px_28px_rgba(255,49,48,0.28)] hover:shadow-[0_14px_34px_rgba(30,64,175,0.34)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 overflow-hidden cursor-pointer whitespace-nowrap"
           >

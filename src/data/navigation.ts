@@ -1,3 +1,5 @@
+import { companyInfo } from './company';
+
 export interface NavItem {
   name: string;
   href: string;
@@ -53,7 +55,7 @@ export const navigationLinks: NavItem[] = [
       },
       {
         name: 'Capability Statement (PDF)',
-        href: '/documents/capability-statement.pdf',
+        href: companyInfo.capabilityPdf,
         description: 'Official corporate capabilities, NAICS codes, past performance, and contract vehicles.',
         badge: 'PDF',
       },
@@ -73,7 +75,7 @@ export const footerLinks = {
   ],
   company: [
     { name: 'About Us', href: '/about-us' },
-    { name: 'Capability Statement (PDF)', href: '/documents/capability-statement.pdf' },
+    { name: 'Capability Statement (PDF)', href: companyInfo.capabilityPdf },
     { name: 'Careers & Job Board', href: '/career' },
     { name: 'Insights & Blog', href: '/blog' },
     { name: 'Contact Us', href: '/contact' },

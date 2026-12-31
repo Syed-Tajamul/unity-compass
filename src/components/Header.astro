@@ -36,7 +36,7 @@ const resourcesDropdown = [
   },
   {
     name: 'Capability Statement (PDF)',
-    href: '/documents/capability-statement.pdf',
+    href: companyInfo.capabilityPdf,
     isPdf: true,
   },
 ];
@@ -216,7 +216,9 @@ const resourcesDropdown = [
       <!-- Zone 3 (Right): Gradient Pill CTA Button with Circular Arrow Badge -->
       <div class="hidden lg:flex items-center shrink-0">
         <a
-          href="/contact"
+          href={companyInfo.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           class="group relative whitespace-nowrap inline-flex items-center justify-between gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF3130] via-[#E02625] to-[#1E40AF] bg-[length:200%_auto] hover:bg-right text-white text-xs sm:text-[13.5px] font-bold shadow-[0_4px_16px_-2px_rgba(255,49,48,0.28)] hover:shadow-[0_8px_22px_-2px_rgba(30,64,175,0.34)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer shrink-0 overflow-hidden"
         >
           <!-- Animated Light Beam Sheen on Hover -->
@@ -233,7 +235,9 @@ const resourcesDropdown = [
       <!-- Mobile Hamburger Trigger -->
       <div class="flex lg:hidden items-center gap-2">
         <a
-          href="/contact"
+          href={companyInfo.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           class="btn-needle-red inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1 text-xs font-semibold rounded-full cursor-pointer"
         >
           <span>Book Call</span>

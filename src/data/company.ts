@@ -22,7 +22,8 @@ export const companyInfo = {
     facebook: 'https://www.facebook.com/UnitycompassLLC',
     instagram: 'https://www.instagram.com/unitycompassllc/',
   },
-  capabilityPdf: '/documents/capability-statement.pdf',
+  bookingUrl: 'https://meetings.hubspot.com/unity-compass/proposal-support-rpo-solutions-unity-compass',
+  capabilityPdf: '/documents/capability-statement.pdf?v=48160355',
   ceipal: {
 
 

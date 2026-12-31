@@ -97,8 +97,8 @@ const currentYear = new Date().getFullYear();
               <a
                 href={item.href}
                 data-astro-prefetch={item.href === '/about-us' ? 'hover' : undefined}
-                target={item.href.endsWith('.pdf') ? '_blank' : undefined}
-                rel={item.href.endsWith('.pdf') ? 'noopener noreferrer' : undefined}
+                target={item.href === companyInfo.capabilityPdf ? '_blank' : undefined}
+                rel={item.href === companyInfo.capabilityPdf ? 'noopener noreferrer' : undefined}
                 class="footer-link"
               >
                 {item.name}

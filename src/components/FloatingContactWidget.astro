@@ -61,7 +61,9 @@ import { companyInfo } from '../data/company';
 
       <!-- 2. Book a Strategy Call -->
       <a
-        href="/contact"
+        href={companyInfo.bookingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         class="flex items-center gap-3 p-2.5 rounded-md sm:rounded-lg bg-slate-50 hover:bg-red-50/80 border border-slate-200/70 hover:border-[#FF3130]/30 transition-all duration-200 group"
       >
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF3130] to-[#DC2626] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">

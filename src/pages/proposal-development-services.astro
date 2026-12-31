@@ -30,6 +30,7 @@ export const prerender = true;
  * 8. Initial Load & Scroll Animations matching Homepage throughout.
  * 9. Alternating backgrounds: White -> Blue -> White -> Blue -> White.
  */
+import { companyInfo } from '../data/company';
 import MainLayout from '../layouts/MainLayout.astro';
 import WaveDivider from '../components/WaveDivider.astro';
 import PracticeAreasMenu from '../components/PracticeAreasMenu.astro';
@@ -658,7 +659,9 @@ const deliverables = [
         <!-- Deep Blue Strategic Call Button (Matching Screenshot 3 Pill Styling) -->
         <div class="pt-4 flex justify-center">
           <a
-            href="/contact"
+            href={companyInfo.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             class="inline-flex items-center justify-between gap-4 pl-7 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#103E6B] to-[#1E40AF] text-white font-bold text-base sm:text-lg shadow-[0_12px_28px_-6px_rgba(12,72,122,0.45)] hover:shadow-[0_18px_36px_-6px_rgba(12,72,122,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 group"
           >
             <span>Book a Strategic Call</span>

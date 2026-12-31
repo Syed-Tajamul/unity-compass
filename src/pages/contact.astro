@@ -19,7 +19,6 @@ import ContactForm from '../components/ContactForm.astro';
 import WaveDivider from '../components/WaveDivider.astro';
 import { companyInfo } from '../data/company';
 
-const hubspotMeetingUrl = 'https://meetings.hubspot.com/aroosa1?uuid=6b1bf327-e7f0-4fa8-b2ef-37ecde56e4c2';
 const encodedOfficeAddress = encodeURIComponent(companyInfo.address.full);
 const mapEmbedUrl = `https://www.google.com/maps?q=${encodedOfficeAddress}&output=embed`;
 const directionsUrl = companyInfo.googleMaps || `https://www.google.com/maps/dir/?api=1&destination=${encodedOfficeAddress}`;
@@ -83,7 +82,7 @@ const directionsUrl = companyInfo.googleMaps || `https://www.google.com/maps/dir
             </a>
 
             <a
-              href={hubspotMeetingUrl}
+              href={companyInfo.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="group inline-flex items-center justify-between gap-3.5 pl-6 pr-2.5 py-2.5 rounded-full border border-slate-300 hover:border-[#0C487A] bg-white hover:bg-slate-50 text-[#0B2553] font-bold text-base shadow-xs hover:shadow-md transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
@@ -243,7 +242,7 @@ const directionsUrl = companyInfo.googleMaps || `https://www.google.com/maps/dir
 
           <div class="pt-6 text-center">
             <a
-              href={hubspotMeetingUrl}
+              href={companyInfo.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-[#0C487A] bg-[#F4F8FC] hover:bg-[#0C487A] hover:text-white border border-[#0C487A]/20 shadow-2xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
@@ -384,7 +383,7 @@ const directionsUrl = companyInfo.googleMaps || `https://www.google.com/maps/dir
               </span>
             </a>
             <a
-              href={hubspotMeetingUrl}
+              href={companyInfo.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="group inline-flex items-center justify-between gap-3 rounded-full border border-slate-300 bg-white pl-6 pr-2 py-2 text-sm font-bold text-[#0B2553] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0C487A] hover:shadow-md"

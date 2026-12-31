@@ -6,7 +6,6 @@ import WaveDivider from '../components/WaveDivider.astro';
 import { companyInfo, verifiedMetrics } from '../data/company';
 
 const canonicalUrl = 'https://unitycompass.com/about-us';
-const meetingUrl = 'https://meetings.hubspot.com/unity-compass/gov-con-expert';
 
 const differentiators = [
   {
@@ -549,7 +548,7 @@ const aboutPageSchema = {
         </div>
         <div class="relative mt-8 flex shrink-0 flex-col gap-3 sm:flex-row lg:mt-0 lg:flex-col xl:flex-row">
           <a
-            href={meetingUrl}
+            href={companyInfo.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="group inline-flex min-h-12 items-center justify-between gap-3.5 rounded-full bg-[#0C487A] pl-6 pr-2 py-2 text-sm font-bold text-white shadow-[0_10px_26px_-10px_rgba(12,72,122,0.7)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0A2540] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF3130]"
