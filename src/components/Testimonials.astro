@@ -1,25 +1,12 @@
 ---
-/**
- * Testimonials.astro - Executive GovCon Client Testimonials Section
- * 
- * Harmonized Theme & Visual Continuity:
- * - Positioned after "Our Mission: Navigating Federal Complexity"
- * - Subtle ambient floating background orbs and 16px checks grid
- * - Glassmorphic executive card with multi-layer border
- * - Centered levitating quotation mark icon badge with pulsing outer glow ring
- * - Category pills & impact footnotes per quote
- * - Velvety dissolve slide transitions (opacity, scale, translateY, filter)
- * - Signature Reddish Active Dot Indicator (#FF3130) with subtle countdown sheen sweep
- * - Clean circular arrow controls
- * - 100% Verbatim Authentic Client Quotes intact
- */
-
 import { testimonials } from '../data/testimonials';
+
+const quotePath = 'M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z';
 ---
 
 <section
   id="testimonials"
-  class="relative py-20 sm:py-24 lg:py-28 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F4F8FC] overflow-hidden scroll-mt-16 border-t border-slate-200/80"
+  class="relative py-10 max-[359px]:py-7 lg:py-28 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F4F8FC] overflow-hidden scroll-mt-16 border-t border-slate-200/80"
   aria-labelledby="testimonials-heading"
 >
   <!-- Minute Technical Blueprint Grid (16px × 16px) -->
@@ -31,25 +18,25 @@ import { testimonials } from '../data/testimonials';
 
   <!-- Animated Living Ambient Glowing Orbs drifting in the background -->
   <div
-    class="testimonial-orb testimonial-orb-1 absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full pointer-events-none blur-3xl opacity-60"
+    class="hidden lg:block testimonial-orb testimonial-orb-1 absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full pointer-events-none blur-3xl opacity-60"
     aria-hidden="true"
   ></div>
   <div
-    class="testimonial-orb testimonial-orb-2 absolute -bottom-24 -right-24 w-[500px] h-[500px] rounded-full pointer-events-none blur-3xl opacity-50"
+    class="hidden lg:block testimonial-orb testimonial-orb-2 absolute -bottom-24 -right-24 w-[500px] h-[500px] rounded-full pointer-events-none blur-3xl opacity-50"
     aria-hidden="true"
   ></div>
   <div
-    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 h-[420px] bg-[radial-gradient(circle,rgba(40,121,182,0.12)_0%,transparent_70%)] rounded-full blur-3xl pointer-events-none"
+    class="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 h-[420px] bg-[radial-gradient(circle,rgba(40,121,182,0.12)_0%,transparent_70%)] rounded-full blur-3xl pointer-events-none"
     aria-hidden="true"
   ></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     
     <!-- Top Header Group: Centered in Middle Matching Adjacent Sections -->
-    <div class="text-center max-w-4xl mx-auto mb-12 sm:mb-16 testimonial-header-wrap">
+    <div class="text-center max-w-4xl mx-auto mb-6 max-[359px]:mb-4 lg:mb-16 testimonial-header-wrap">
       
       <!-- Section Pill Label -->
-      <div class="mb-4 sm:mb-5 testimonial-badge-reveal">
+      <div class="hidden lg:block mb-5 testimonial-badge-reveal">
         <span class="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-extrabold uppercase tracking-wider bg-[#0C487A]/10 text-[#0C487A] border border-[#0C487A]/20 shadow-2xs">
           Client Testimonials
         </span>
@@ -58,105 +45,98 @@ import { testimonials } from '../data/testimonials';
       <!-- Main Headline with Continuous Blended Color Shimmer Animation -->
       <h2
         id="testimonials-heading"
-        class="testimonial-heading-reveal text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.18] sm:leading-[1.22] lg:leading-[1.24] max-w-4xl mx-auto text-center"
+        data-no-shimmer
+        class="testimonial-heading-reveal text-[clamp(1.4rem,6.8vw,1.875rem)] text-deep-navy lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.18] sm:leading-[1.22] lg:leading-[1.24] max-w-4xl mx-auto text-center"
       >
-        <span class="testimonial-shimmer-line testimonial-shimmer-line-1 block mx-auto text-center">What Our Clients Say:</span>
-        <span class="testimonial-shimmer-line testimonial-shimmer-line-2 block mx-auto text-center">Proven Track Record Across Federal Engagements</span>
+        <span class="lg:hidden">What Our Clients Say</span>
+        <span class="hidden lg:block">
+          <span class="testimonial-shimmer-line testimonial-shimmer-line-1">What Our Clients Say:</span>
+          <span class="testimonial-shimmer-line testimonial-shimmer-line-2">Proven Track Record Across Federal Engagements</span>
+        </span>
       </h2>
 
-      <!-- Accessible Exact Heading Anchor -->
-      <span class="sr-only">What Our Clients Say</span>
-
-      <!-- Animated Brand Accent Bar (Navy-to-Red Dynamic Pulse) -->
-      <div class="w-24 h-1.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#1E40AF] to-[#FF3130] section-accent-line mx-auto mt-4 mb-5"></div>
+      <div class="w-14 h-1 lg:w-24 lg:h-1.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#1E40AF] to-[#FF3130] section-accent-line mx-auto mt-3 lg:mt-4 lg:mb-5" aria-hidden="true"></div>
 
       <!-- Supporting Narrative Description -->
-      <p class="testimonial-subheading-reveal text-sm sm:text-base lg:text-[1.05rem] text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed text-center">
+      <p class="hidden lg:block testimonial-subheading-reveal text-[1.05rem] text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed text-center">
         Trusted by federal primes, defense contractors, and emerging commercial leaders across the United States. We believe in the power of strong relationships and transparent communication.
       </p>
     </div>
 
     <!-- Elegant Lively Testimonial Showcase -->
     <div
-      class="max-w-4xl mx-auto testimonial-showcase-wrap"
+      class="-mx-2 sm:mx-auto sm:max-w-2xl lg:max-w-4xl testimonial-showcase-wrap"
       id="testimonial-slider-container"
       role="region"
       aria-roledescription="carousel"
       aria-label="Client Testimonials"
     >
       <!-- Outer Dynamic Glowing Border Container -->
-      <div class="relative rounded-[2.35rem] p-[2px] bg-gradient-to-br from-blue-400/40 via-slate-200 to-[#FF3130]/40 shadow-[0_20px_60px_-15px_rgba(11,37,83,0.12)] hover:shadow-[0_30px_70px_-10px_rgba(11,37,83,0.22)] transition-all duration-700">
+      <div class="relative lg:rounded-[2.35rem] lg:p-[2px] lg:bg-gradient-to-br from-blue-400/40 via-slate-200 to-[#FF3130]/40 lg:shadow-[0_20px_60px_-15px_rgba(11,37,83,0.12)] lg:hover:shadow-[0_30px_70px_-10px_rgba(11,37,83,0.22)] transition-all duration-700">
         
         <!-- Ambient Glowing Aura Behind Card -->
-        <div class="absolute -inset-1.5 rounded-[2.5rem] bg-gradient-to-r from-blue-500/20 via-indigo-500/15 to-[#FF3130]/20 blur-xl opacity-70 pointer-events-none"></div>
+        <div class="hidden lg:block absolute -inset-1.5 rounded-[2.5rem] bg-gradient-to-r from-blue-500/20 via-indigo-500/15 to-[#FF3130]/20 blur-xl opacity-70 pointer-events-none"></div>
 
         <!-- Glassmorphic Inner Testimonial Card Frame -->
-        <div class="relative bg-white/95 backdrop-blur-2xl rounded-[2.25rem] p-5 xs:p-7 sm:p-11 lg:p-13 border border-white/80 overflow-hidden">
+        <div class="relative rounded-[1.25rem] border border-slate-200 bg-white px-5 pt-5 pb-3 max-[359px]:px-4 max-[359px]:pt-4 shadow-elevated lg:rounded-[2.25rem] lg:border-white/80 lg:bg-white/95 lg:px-11 lg:py-8 lg:shadow-none lg:backdrop-blur-2xl overflow-hidden">
           
           <!-- Subtle Top Specular Light Sheen -->
-          <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF3130]/60 to-transparent pointer-events-none" aria-hidden="true"></div>
+          <div class="hidden lg:block absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF3130]/60 to-transparent pointer-events-none" aria-hidden="true"></div>
 
           <!-- Centered Levitating Quotation Badge with Glowing Pulse Ring -->
-          <div class="flex justify-center mb-4 sm:mb-8" aria-hidden="true">
+          <div class="hidden lg:flex justify-center mb-4" aria-hidden="true">
             <div class="relative group/quote">
               <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-[#0C487A] via-[#1E40AF] to-[#FF3130] blur-xs opacity-30"></div>
               <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#0C487A] via-[#1E40AF] to-[#FF3130] text-white flex items-center justify-center shadow-lg shadow-[#0C487A]/25 float-quote-icon">
                 <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                  <path d={quotePath} />
                 </svg>
               </div>
             </div>
           </div>
 
-          <!-- Slides Viewport with Velvety Dissolve -->
-          <div class="relative min-h-[350px] xs:min-h-[310px] sm:min-h-[195px] lg:min-h-[170px] flex items-center justify-center" id="testimonial-card-frame">
+          <!-- Stacking slides in one grid cell keeps the controls steady as quotes change. -->
+          <div class="relative grid" id="testimonial-card-frame">
             {testimonials.map((t, index) => (
               <div
-                class={`testimonial-slide absolute inset-0 flex flex-col items-center justify-center text-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  index === 0
-                    ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto z-10 filter-none'
-                    : 'opacity-0 scale-95 translate-y-4 pointer-events-none z-0 blur-xs'
-                }`}
-                data-index={index}
+                class="testimonial-slide col-start-1 row-start-1 flex min-w-0 flex-col lg:items-center lg:justify-center lg:text-center"
+                id={`testimonial-slide-${index}`}
                 role="tabpanel"
+                aria-hidden={index !== 0 ? 'true' : 'false'}
                 aria-label={`Testimonial ${index + 1} of ${testimonials.length}`}
               >
-                <!-- Category Tag Pill -->
                 {t.category && (
-                  <span class="inline-block mb-3 sm:mb-4 px-3 sm:px-3.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-widest text-[#0C487A] bg-[#0C487A]/8 border border-[#0C487A]/15">
+                  <span class="mb-3 flex items-center gap-3 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-primary-navy lg:mb-4 lg:rounded-lg lg:border lg:border-primary-navy/15 lg:px-3.5 lg:py-1 lg:text-xs lg:font-extrabold lg:tracking-widest">
+                    <svg class="h-6 w-6 shrink-0 lg:hidden" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={quotePath} />
+                    </svg>
                     {t.category}
                   </span>
                 )}
 
-                <!-- Verbatim Authentic Client Quote -->
-                <blockquote class="text-base sm:text-lg lg:text-[1.2rem] text-slate-800 font-medium leading-[1.8] sm:leading-[1.85] max-w-3xl mx-auto select-text">
-                  &ldquo;{t.quote}&rdquo;
+                <blockquote class="mb-auto text-base font-medium leading-[1.6] text-slate-800 max-[359px]:text-[0.9375rem] max-[359px]:leading-[1.55] sm:text-lg lg:mx-auto lg:mb-0 lg:max-w-3xl lg:text-[1.2rem] lg:leading-[1.85]">
+                  <span class="hidden lg:inline">&ldquo;</span>{t.quote}<span class="hidden lg:inline">&rdquo;</span>
                 </blockquote>
 
-                <!-- Impact Area Footnote Badge -->
-                {t.impactArea && (
-                  <div class="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-slate-500">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#FF3130]"></span>
-                    <span>{t.impactArea}</span>
-                    {t.organizationType && (
-                      <>
-                        <span class="text-slate-300">•</span>
-                        <span>{t.organizationType}</span>
-                      </>
-                    )}
-                  </div>
-                )}
-
-                <!-- Accessible role reference for verification -->
-                {t.authorRole && (
-                  <span class="sr-only">{t.authorRole}</span>
-                )}
+                <div class="mt-4 flex flex-col gap-1 border-l-2 border-brand-red pl-3 text-xs font-medium text-slate-500 lg:flex-row-reverse lg:items-center lg:justify-center lg:gap-2 lg:border-0 lg:pl-0 lg:font-semibold">
+                  {t.organizationType && (
+                    <span class="text-sm font-bold text-deep-navy lg:text-xs lg:font-semibold lg:text-slate-500">{t.organizationType}</span>
+                  )}
+                  {t.impactArea && (
+                    <>
+                      <span class="hidden text-slate-300 lg:inline" aria-hidden="true">&bull;</span>
+                      <span>{t.impactArea}</span>
+                      <span class="hidden h-1.5 w-1.5 rounded-full bg-brand-red lg:block" aria-hidden="true"></span>
+                    </>
+                  )}
+                  {t.authorRole && <span class="sr-only">{t.authorRole}</span>}
+                </div>
               </div>
             ))}
           </div>
 
           <!-- Navigation Controls: Circular Arrows & Signature Reddish Pagination Dots -->
-          <div class="flex items-center justify-between pt-5 sm:pt-8 mt-5 sm:mt-6 border-t border-slate-100/90 gap-3 sm:gap-4 testimonial-controls-reveal">
+          <div class="testimonial-controls-reveal mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 max-[359px]:justify-start lg:gap-4 lg:pt-6">
             
             <!-- Left Arrow Button with Hover Halo & Spring Micro-Feedback -->
             <button
@@ -172,24 +152,23 @@ import { testimonials } from '../data/testimonials';
 
             <!-- Center: Signature Reddish Pagination Dots with Countdown Sheen Indicator -->
             <div
-              class="flex items-center justify-center gap-2.5"
+              class="flex items-center justify-center lg:gap-2.5"
               role="tablist"
               aria-label="Testimonial pagination"
             >
               {testimonials.map((_, index) => (
                 <button
                   type="button"
-                  class={`testimonial-dot h-2.5 rounded-full transition-all duration-400 cursor-pointer relative overflow-hidden p-0 ${
-                    index === 0
-                      ? 'w-8 bg-[#FF3130] shadow-[0_2px_8px_rgba(255,49,48,0.45)] is-active'
-                      : 'w-2.5 bg-slate-300 hover:bg-slate-400'
-                  }`}
-                  data-index={index}
+                  class="testimonial-dot"
                   aria-label={`Go to slide ${index + 1}`}
+                  aria-controls={`testimonial-slide-${index}`}
                   role="tab"
+                  tabindex={index === 0 ? 0 : -1}
                   aria-selected={index === 0 ? 'true' : 'false'}
                 >
-                  <span class="testimonial-dot-sheen" aria-hidden="true"></span>
+                  <span class="testimonial-dot-mark" aria-hidden="true">
+                    <span class="testimonial-dot-sheen"></span>
+                  </span>
                 </button>
               ))}
             </div>
@@ -366,6 +345,61 @@ import { testimonials } from '../data/testimonials';
   /* ========================================================================= */
   /* Reddish Active Dot with Subtle Progress Sheen                             */
   /* ========================================================================= */
+  .testimonial-slide {
+    transition: opacity 350ms ease, transform 350ms ease;
+  }
+
+  .testimonial-slide[aria-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.5rem);
+  }
+
+  .testimonial-dot {
+    display: grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+  }
+
+  .testimonial-dot:focus-visible {
+    outline: 2px solid #0C487A;
+    outline-offset: 2px;
+  }
+
+  .testimonial-dot-mark {
+    position: relative;
+    overflow: hidden;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: #CBD5E1;
+    border-radius: 999px;
+    transition: width 250ms ease, background-color 250ms ease;
+  }
+
+  .testimonial-dot[aria-selected="true"] .testimonial-dot-mark {
+    width: 1.5rem;
+    background: #FF3130;
+  }
+
+  @media (min-width: 1024px) {
+    .testimonial-slide {
+      transition: opacity 700ms ease, transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .testimonial-slide[aria-hidden="true"] {
+      transform: translateY(1rem) scale(0.95);
+    }
+
+    .testimonial-dot { min-width: 0; height: auto; }
+    .testimonial-dot-mark { width: 0.625rem; height: 0.625rem; }
+    .testimonial-dot[aria-selected="true"] .testimonial-dot-mark {
+      width: 2rem;
+      box-shadow: 0 2px 8px rgb(255 49 48 / 45%);
+    }
+  }
+
   .testimonial-dot-sheen {
     position: absolute;
     inset: 0;
@@ -376,17 +410,30 @@ import { testimonials } from '../data/testimonials';
     pointer-events: none;
   }
 
-  .testimonial-dot.is-active .testimonial-dot-sheen {
+  .testimonial-dot[aria-selected="true"] .testimonial-dot-sheen {
     animation: dotSheenSweep 4.8s linear forwards;
   }
 
-  :global(#testimonial-slider-container.is-paused) .testimonial-dot.is-active .testimonial-dot-sheen {
+  :global(#testimonial-slider-container.is-paused) .testimonial-dot-sheen {
     animation-play-state: paused;
   }
 
   @keyframes dotSheenSweep {
     0% { transform: translateX(-130%); }
     100% { transform: translateX(210%); }
+  }
+
+  /* Compact cards are ready to read as soon as they scroll into view. */
+  @media (max-width: 1023px) {
+    .testimonial-heading-reveal,
+    .testimonial-showcase-wrap,
+    .testimonial-controls-reveal {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: none;
+      will-change: auto;
+    }
   }
 
   /* Reduced Motion Override */
@@ -424,7 +471,8 @@ import { testimonials } from '../data/testimonials';
     const prevBtn = document.getElementById('testimonial-prev-btn');
     const nextBtn = document.getElementById('testimonial-next-btn');
 
-    if (!slides.length) return;
+    if (!slides.length || container.dataset.initialized) return;
+    container.dataset.initialized = 'true';
 
     let currentIndex = 0;
     const totalSlides = slides.length;
@@ -446,111 +494,63 @@ import { testimonials } from '../data/testimonials';
       section.classList.add('is-revealed');
     }
 
-    function restartDotSheen(dotElement: HTMLElement | null) {
-      if (!dotElement) return;
-      const sheen = dotElement.querySelector<HTMLElement>('.testimonial-dot-sheen');
-      if (sheen) {
-        sheen.style.animation = 'none';
-        void sheen.offsetWidth; // Force DOM reflow to restart animation
-        sheen.style.animation = '';
-      }
-    }
-
     function goToSlide(index: number) {
-      if (index === currentIndex) return;
+      const nextIndex = (index + totalSlides) % totalSlides;
+      if (nextIndex === currentIndex) return;
 
-      // Deactivate current slide & dot
-      slides[currentIndex].classList.remove('opacity-100', 'scale-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'filter-none');
-      slides[currentIndex].classList.add('opacity-0', 'scale-95', 'translate-y-4', 'pointer-events-none', 'z-0', 'blur-xs');
-      
-      dots[currentIndex]?.classList.remove('w-8', 'bg-[#FF3130]', 'shadow-[0_2px_8px_rgba(255,49,48,0.45)]', 'is-active');
-      dots[currentIndex]?.classList.add('w-2.5', 'bg-slate-300');
-      dots[currentIndex]?.setAttribute('aria-selected', 'false');
+      slides[currentIndex].setAttribute('aria-hidden', 'true');
+      dots[currentIndex].setAttribute('aria-selected', 'false');
+      dots[currentIndex].tabIndex = -1;
 
-      currentIndex = (index + totalSlides) % totalSlides;
-
-      // Activate new slide & dot
-      slides[currentIndex].classList.remove('opacity-0', 'scale-95', 'translate-y-4', 'pointer-events-none', 'z-0', 'blur-xs');
-      slides[currentIndex].classList.add('opacity-100', 'scale-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'filter-none');
-      
-      dots[currentIndex]?.classList.remove('w-2.5', 'bg-slate-300');
-      dots[currentIndex]?.classList.add('w-8', 'bg-[#FF3130]', 'shadow-[0_2px_8px_rgba(255,49,48,0.45)]', 'is-active');
-      dots[currentIndex]?.setAttribute('aria-selected', 'true');
-
-      restartDotSheen(dots[currentIndex]);
+      currentIndex = nextIndex;
+      slides[currentIndex].setAttribute('aria-hidden', 'false');
+      dots[currentIndex].setAttribute('aria-selected', 'true');
+      dots[currentIndex].tabIndex = 0;
     }
 
-    function nextSlide() {
-      goToSlide(currentIndex + 1);
-    }
+    // Leave the full quote on screen until the reader advances it on touch devices.
+    const autoplay = window.matchMedia('(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+    const updateAutoPlay = () => {
+      if (autoPlayTimer !== null) clearInterval(autoPlayTimer);
+      const play = autoplay.matches && !container.matches(':hover, :focus-within');
+      container.classList.toggle('is-paused', !play);
+      autoPlayTimer = play ? setInterval(() => goToSlide(currentIndex + 1), AUTO_INTERVAL) : null;
+    };
 
-    function prevSlide() {
-      goToSlide(currentIndex - 1);
-    }
+    prevBtn?.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => goToSlide(currentIndex + 1));
+    dots.forEach((dot, idx) => dot.addEventListener('click', () => goToSlide(idx)));
 
-    function startAutoPlay() {
-      stopAutoPlay();
-      autoPlayTimer = setInterval(nextSlide, AUTO_INTERVAL);
-    }
-
-    function stopAutoPlay() {
-      if (autoPlayTimer) {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = null;
-      }
-      container.classList.add('is-paused');
-    }
-
-    function resumeAutoPlay() {
-      container.classList.remove('is-paused');
-      startAutoPlay();
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        prevSlide();
-        startAutoPlay();
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        nextSlide();
-        startAutoPlay();
-      });
-    }
-
-    dots.forEach((dot, idx) => {
-      dot.addEventListener('click', (e) => {
-        e.preventDefault();
-        goToSlide(idx);
-        startAutoPlay();
-      });
-    });
-
-    container.addEventListener('mouseenter', stopAutoPlay);
-    container.addEventListener('mouseleave', resumeAutoPlay);
-    container.addEventListener('focusin', stopAutoPlay);
-    container.addEventListener('focusout', resumeAutoPlay);
-
-    // Keyboard navigation
-    container.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        nextSlide();
-        startAutoPlay();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        prevSlide();
-        startAutoPlay();
+    container.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      goToSlide(currentIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      if (event.target instanceof Element && event.target.matches('[role="tab"]')) {
+        dots[currentIndex].focus();
       }
     });
 
-    // Start initial dot sheen and auto-play
-    restartDotSheen(dots[0]);
-    startAutoPlay();
+    let start: Touch | undefined;
+    container.addEventListener('touchstart', (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+
+    container.addEventListener('touchend', (event) => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      start = undefined;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        goToSlide(currentIndex + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    autoplay.addEventListener('change', updateAutoPlay);
+    container.addEventListener('mouseenter', updateAutoPlay);
+    container.addEventListener('mouseleave', updateAutoPlay);
+    container.addEventListener('focusin', updateAutoPlay);
+    container.addEventListener('focusout', updateAutoPlay);
+    updateAutoPlay();
   }
 
   if (document.readyState === 'loading') {

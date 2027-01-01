@@ -1,6 +1,28 @@
 ---
 import { serviceLinks as servicesDropdown } from '../data/practices';
 import { companyInfo } from '../data/company';
+import { navigationLinks } from '../data/navigation';
+import House from 'lucide-astro/House';
+import Layers from 'lucide-astro/Layers';
+import UsersRound from 'lucide-astro/UsersRound';
+import BookOpen from 'lucide-astro/BookOpen';
+import BriefcaseBusiness from 'lucide-astro/BriefcaseBusiness';
+import Mail from 'lucide-astro/Mail';
+import Phone from 'lucide-astro/Phone';
+import CalendarDays from 'lucide-astro/CalendarDays';
+import ArrowUpRight from 'lucide-astro/ArrowUpRight';
+import ChevronDown from 'lucide-astro/ChevronDown';
+import Menu from 'lucide-astro/Menu';
+import X from 'lucide-astro/X';
+
+const mobileIcons: Record<string, typeof House> = {
+  '/': House,
+  '/#services': Layers,
+  '/about-us': UsersRound,
+  '/blog': BookOpen,
+  '/career': BriefcaseBusiness,
+  '/contact': Mail,
+};
 
 const currentPath = Astro.url.pathname;
 const normalizedCurrentPath = currentPath.replace(/\/$/, '') || '/';
@@ -39,7 +61,7 @@ const resourcesDropdown = [
     aria-hidden="true"
   ></div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20 transition-all duration-300" id="header-inner">
+    <div class="flex items-center justify-between h-[4.5rem] lg:h-20 transition-all duration-300" id="header-inner">
       
       <!-- Zone 1 (Left): Brand Logo -->
       <a
@@ -50,7 +72,7 @@ const resourcesDropdown = [
         <img
           src="/images/Green-Minimal-Travel-Business-Logo.png"
           alt="Unity Compass - Your Partner In Government Contracting Success"
-          class="h-[clamp(1.6rem,8.8vw,2.5rem)] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.01] block"
+          class="h-[clamp(2.125rem,10vw,2.5rem)] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.01] block"
           width="207"
           height="55"
         />
@@ -218,200 +240,96 @@ const resourcesDropdown = [
         </a>
       </div>
 
-      <!-- Mobile Hamburger Trigger -->
-      <div class="flex lg:hidden items-center gap-2">
-        <a
-          href={companyInfo.bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-needle-red whitespace-nowrap inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1 text-xs font-semibold rounded-full cursor-pointer"
-        >
-          <span>Book Call</span>
-          <span class="w-5 h-5 rounded-full bg-white text-[#FF3130] flex items-center justify-center">
-            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </span>
-        </a>
-
-        <button
-          type="button"
-          id="mobile-menu-btn"
-          class="p-1 rounded-md sm:rounded-lg text-slate-700 hover:text-[#0C487A] hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0C487A] transition-colors cursor-pointer"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-primary-navy/10 bg-white/80 text-primary-navy shadow-subtle transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-primary-navy lg:hidden"
+        aria-label="Open navigation menu"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Menu size={23} aria-hidden="true" />
+      </button>
     </div>
   </div>
-
 </header>
 
-<div
-  id="mobile-menu-backdrop"
-  class="fixed inset-0 z-40 bg-slate-950/30 opacity-0 backdrop-blur-sm pointer-events-none lg:hidden"
-  aria-hidden="true"
-></div>
-
-<aside
-  id="mobile-menu"
-  class="fixed inset-y-0 left-0 z-50 w-4/5 -translate-x-full overflow-hidden border-r border-slate-200 bg-white shadow-[20px_0_55px_-18px_rgba(15,39,74,0.35)] lg:hidden"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Mobile navigation"
-  aria-hidden="true"
-  inert
->
-  <div class="flex h-20 items-center justify-between border-b border-slate-200 bg-gradient-to-r from-[#F4F8FC] to-[#EBF3FA] px-4 sm:px-5">
-    <a href="/" class="rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0C487A]" aria-label="Unity Compass - Home">
-      <img
-        src="/images/Green-Minimal-Travel-Business-Logo.png"
-        alt="Unity Compass"
-        class="h-10 w-auto object-contain"
-        width="207"
-        height="55"
-      />
-    </a>
-    <button
-      type="button"
-      id="mobile-menu-close"
-      class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-[#0C487A]/30 hover:text-[#FF3130] focus:outline-none focus:ring-2 focus:ring-[#0C487A]"
-      aria-label="Close navigation menu"
-    >
-      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
-  </div>
-
-  <nav class="h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain px-4 pb-8 pt-4 sm:px-5" aria-label="Mobile navigation">
-    <div class="space-y-1">
-      <a
-        href="/"
-        class={`block px-3 py-2.5 rounded-md sm:rounded-lg text-base font-semibold border-b border-slate-50 transition-colors ${
-          currentPath === '/' ? 'text-[#FF3130] bg-red-50/50' : 'text-slate-800 hover:text-[#0C487A]'
-        }`}
-      >
-        Home
+<dialog id="mobile-menu" aria-label="Mobile navigation">
+  <div class="mobile-drawer flex h-full flex-col overflow-hidden bg-white">
+    <div class="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4">
+      <a href="/" aria-label="Unity Compass - Home">
+        <img
+          src="/images/Green-Minimal-Travel-Business-Logo.png"
+          alt="Unity Compass"
+          class="h-9 w-auto object-contain"
+          width="207"
+          height="55"
+        />
       </a>
+      <button
+        type="button"
+        id="mobile-menu-close"
+        class="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-deep-navy hover:bg-slate-200"
+        aria-label="Close navigation menu"
+        autofocus
+      >
+        <X size={21} aria-hidden="true" />
+      </button>
+    </div>
 
-      <!-- Mobile Services Accordion Item -->
-      <div class="mobile-accordion-group border-b border-slate-50">
-        <button
-          type="button"
-          class={`mobile-accordion-btn flex w-full items-center justify-between px-3 py-2.5 rounded-md sm:rounded-lg text-base font-semibold transition-colors cursor-pointer ${
-            isService
-              ? 'text-[#FF3130] bg-red-50/50'
-              : 'text-slate-800 hover:text-[#0C487A]'
-          }`}
-          aria-expanded="false"
-        >
-          <span>Services</span>
-          <svg
-            class="mobile-accordion-chevron w-4 h-4 text-slate-500 transition-transform duration-300 ease-out"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <div class="mobile-accordion-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
-          <div class="overflow-hidden pl-3 pr-1 space-y-1">
-            {servicesDropdown.map((sub) => {
-              const isActive = sub.href.replace(/\/$/, '') === activeService;
-              return (
+    <nav class="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain p-4" aria-label="Mobile navigation">
+      {navigationLinks.map(({ name, href, children }) => {
+        const Icon = mobileIcons[href] ?? Layers;
+        const active = href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+        return children ? (
+          <details name="mobile-navigation">
+            <summary class:list={['mobile-row', { 'is-current': href === '/#services' ? isService : active }]}>
+              <Icon size={21} stroke-width="1.8" aria-hidden="true" />
+              {name}
+              <ChevronDown class="ml-auto" size={17} aria-hidden="true" />
+            </summary>
+            <div class="ml-6 mt-1 border-l border-slate-200 pl-3">
+              {children.map((item) => (
                 <a
-                  href={sub.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  class={`block px-3 py-2 rounded-md sm:rounded-lg text-sm font-medium transition-colors service-nav-item ${
-                    isActive ? 'text-[#FF3130] bg-red-50/60 font-semibold' : 'text-slate-700 hover:text-[#0C487A] hover:bg-slate-50'
-                  }`}
+                  href={item.href}
+                  target={item.badge === 'PDF' ? '_blank' : undefined}
+                  rel={item.badge === 'PDF' ? 'noopener noreferrer' : undefined}
+                  aria-current={item.href.replace(/\/$/, '') === activeService ? 'page' : undefined}
+                  class="flex min-h-11 items-center rounded-lg px-2 py-2 text-sm font-medium leading-snug text-slate-600 hover:bg-slate-50 aria-[current=page]:font-bold aria-[current=page]:text-primary-navy"
                 >
-                  {sub.name}
+                  {item.name}
                 </a>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+              ))}
+            </div>
+          </details>
+        ) : (
+          <a href={href} class="mobile-row" aria-current={active ? 'page' : undefined}>
+            <Icon size={21} stroke-width="1.8" aria-hidden="true" />
+            {name}
+          </a>
+        );
+      })}
+    </nav>
 
-      <!-- Mobile About Us Direct Link -->
+    <div class="mobile-actions shrink-0 border-t border-slate-100 bg-light-bg px-5 pt-5">
       <a
-        href="/about-us"
-        class={`block px-3 py-2.5 rounded-md sm:rounded-lg text-base font-semibold border-b border-slate-50 transition-colors ${
-          currentPath.startsWith('/about-us') ? 'text-[#FF3130] bg-red-50/50' : 'text-slate-800 hover:text-[#0C487A]'
-        }`}
+        href={companyInfo.bookingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-full bg-[#DD2526] px-4 py-3 text-base font-bold text-white shadow-[0_5px_14px_rgba(221,37,38,0.18)] hover:bg-red-700"
       >
-        About Us
+        <CalendarDays size={19} aria-hidden="true" />
+        Book Call
+        <ArrowUpRight size={18} aria-hidden="true" />
       </a>
-
-      <!-- Mobile Resources Accordion Item -->
-      <div class="mobile-accordion-group border-b border-slate-50">
-        <button
-          type="button"
-          class={`mobile-accordion-btn flex w-full items-center justify-between px-3 py-2.5 rounded-md sm:rounded-lg text-base font-semibold transition-colors cursor-pointer ${
-            currentPath.startsWith('/blog')
-              ? 'text-[#FF3130] bg-red-50/50'
-              : 'text-slate-800 hover:text-[#0C487A]'
-          }`}
-          aria-expanded="false"
-        >
-          <span>Resources</span>
-          <svg
-            class="mobile-accordion-chevron w-4 h-4 text-slate-500 transition-transform duration-300 ease-out"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <div class="mobile-accordion-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
-          <div class="overflow-hidden pl-3 pr-1 space-y-1">
-            {resourcesDropdown.map((sub) => (
-              <a
-                href={sub.href}
-                data-astro-prefetch={sub.href === '/about-us' ? 'hover' : undefined}
-                target={sub.isPdf ? '_blank' : undefined}
-                rel={sub.isPdf ? 'noopener noreferrer' : undefined}
-                class={`block px-3 py-2 rounded-md sm:rounded-lg text-sm font-medium transition-colors ${
-                  currentPath === sub.href ? 'text-[#FF3130] bg-red-50/60 font-semibold' : 'text-slate-700 hover:text-[#0C487A] hover:bg-slate-50'
-                }`}
-              >
-                {sub.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <a
-        href="/career"
-        class={`block px-3 py-2.5 rounded-md sm:rounded-lg text-base font-semibold border-b border-slate-50 transition-colors cursor-pointer ${
-          currentPath.startsWith('/career') ? 'text-[#FF3130] bg-red-50/50' : 'text-slate-800 hover:text-[#0C487A]'
-        }`}
-      >
-        Careers
-      </a>
-
-      <a
-        href="/contact"
-        class={`block px-3 py-2.5 rounded-md sm:rounded-lg text-base font-semibold border-b border-slate-50 transition-colors cursor-pointer ${
-          currentPath.startsWith('/contact') ? 'text-[#FF3130] bg-red-50/50' : 'text-slate-800 hover:text-[#0C487A]'
-        }`}
-      >
-        Contact Us
+      <a href={`tel:${companyInfo.phoneRaw}`} class="mt-2 flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-primary-navy">
+        <Phone size={16} aria-hidden="true" />
+        {companyInfo.phone}
       </a>
     </div>
-  </nav>
-</aside>
+  </div>
+</dialog>
 
 <style>
   @media (min-width: 1024px) and (max-width: 1160px) {
@@ -440,108 +358,127 @@ const resourcesDropdown = [
     box-shadow: 0 4px 16px -10px rgba(15, 39, 74, 0.3);
   }
 
-  #mobile-menu-backdrop {
-    transform: translateZ(0);
-    transition: opacity 420ms ease-out;
-    will-change: opacity;
-  }
-
-  #mobile-menu-backdrop.is-open {
-    opacity: 1;
-    pointer-events: auto;
-    transition-duration: 260ms;
+  :global(html:has(#mobile-menu[open])) {
+    overflow: hidden;
   }
 
   #mobile-menu {
-    background-color: #FFFFFF;
-    transform: translate3d(-102%, 0, 0);
-    backface-visibility: hidden;
-    contain: layout paint style;
-    transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
   }
 
-  #mobile-menu.is-open {
-    transform: translate3d(0, 0, 0);
-    transition-duration: 420ms;
+  #mobile-menu::backdrop {
+    background: rgb(7 25 44 / 48%);
+    backdrop-filter: blur(5px);
+  }
+
+  .mobile-drawer {
+    width: min(90%, 23rem);
+    margin-left: auto;
+    border-radius: 1.5rem 0 0 1.5rem;
+    padding-top: env(safe-area-inset-top);
+    box-shadow: -12px 0 48px rgb(7 25 44 / 16%);
+    animation: drawer-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes drawer-in {
+    from { transform: translateX(100%); }
+  }
+
+  .mobile-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.875rem;
+    color: #0A2540;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-row::-webkit-details-marker { display: none; }
+  .mobile-row :global(svg) { color: #57718C; }
+  @media (hover: hover) {
+    .mobile-row:hover { background: #F4F8FC; }
+  }
+
+  details[open] summary { background: #F4F8FC; }
+  details[open] summary :global(svg:last-child) { transform: rotate(180deg); }
+
+  .mobile-row[aria-current], .mobile-row.is-current {
+    background: #EAF3FB;
+    color: #0C487A;
+    font-weight: 700;
+  }
+
+  .mobile-row[aria-current] :global(svg), .mobile-row.is-current :global(svg) {
+    color: inherit;
+  }
+
+  .mobile-row[aria-current]::after {
+    content: "";
+    margin-left: auto;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #FF3130;
+  }
+
+  .mobile-actions {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  @media (max-height: 32rem) {
+    .mobile-actions { padding-block: 0.75rem; }
+    .mobile-actions a[href^="tel:"] { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #main-header,
-    #mobile-menu,
-    #mobile-menu-backdrop {
-      transition-duration: 0.01ms !important;
-    }
+    #main-header { transition: none; }
+    .mobile-drawer { animation: none; }
   }
 </style>
 
 <script>
   const header = document.getElementById('main-header');
   const menuButton = document.getElementById('mobile-menu-btn');
-  const menuCloseButton = document.getElementById('mobile-menu-close');
-  const menu = document.getElementById('mobile-menu');
-  const backdrop = document.getElementById('mobile-menu-backdrop');
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-menu');
   const desktopMedia = window.matchMedia('(min-width: 1024px)');
 
-  let menuOpen = false;
-  let lastFocusedElement: HTMLElement | null = null;
-
-  function setMenuState(open: boolean, restoreFocus = true) {
-    if (!menu || !menuButton || !backdrop) return;
-
-    menuOpen = open;
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    menu.setAttribute('aria-hidden', String(!open));
-    menu.classList.toggle('is-open', open);
-    backdrop.classList.toggle('is-open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-
-    if (open) {
-      lastFocusedElement = document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : menuButton;
-      menu.removeAttribute('inert');
-      header?.classList.remove('header-hidden');
-      requestAnimationFrame(() => menuCloseButton?.focus());
-      return;
-    }
-
-    if (restoreFocus && lastFocusedElement) {
-      lastFocusedElement.focus();
-    }
-    menu.setAttribute('inert', '');
-  }
-
-  menuButton?.addEventListener('click', () => setMenuState(!menuOpen));
-  menuCloseButton?.addEventListener('click', () => setMenuState(false));
-  backdrop?.addEventListener('click', () => setMenuState(false));
-
-  menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenuState(false, false));
+  menuButton?.addEventListener('click', () => {
+    header?.classList.remove('header-hidden');
+    menu?.showModal();
+    menuButton.setAttribute('aria-expanded', 'true');
   });
 
-  // Mobile navigation accordion toggles (Smoothly expands/collapses Services and Resources)
-  const mobileAccordionButtons = menu?.querySelectorAll<HTMLButtonElement>('.mobile-accordion-btn');
-  mobileAccordionButtons?.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-      const panel = btn.nextElementSibling as HTMLElement;
-      const chevron = btn.querySelector('.mobile-accordion-chevron') as HTMLElement;
+  menu?.addEventListener('click', (event) => {
+    const target = event.target;
+    if (target === menu || (target instanceof Element && target.closest('a, #mobile-menu-close'))) {
+      menu.close();
+    }
+  });
 
-      btn.setAttribute('aria-expanded', String(!isExpanded));
-      if (!isExpanded) {
-        panel?.classList.remove('grid-rows-[0fr]');
-        panel?.classList.add('grid-rows-[1fr]');
-        panel?.querySelector('div')?.classList.add('py-1.5');
-        chevron?.classList.add('rotate-180');
-      } else {
-        panel?.classList.remove('grid-rows-[1fr]');
-        panel?.classList.add('grid-rows-[0fr]');
-        panel?.querySelector('div')?.classList.remove('py-1.5');
-        chevron?.classList.remove('rotate-180');
-      }
-    });
+  menu?.addEventListener('close', () => {
+    menuButton?.setAttribute('aria-expanded', 'false');
+    menu.querySelectorAll('details[open]').forEach(item => item.removeAttribute('open'));
+    menu.querySelector('nav')?.scrollTo(0, 0);
+  });
+
+  desktopMedia.addEventListener('change', (event) => {
+    if (event.matches) menu?.close();
   });
 
   function updateActiveServiceLink() {
@@ -549,14 +486,7 @@ const resourcesDropdown = [
     document.querySelectorAll<HTMLAnchorElement>('.service-nav-item').forEach((link) => {
       const href = link.getAttribute('href')?.replace(/\/$/, '');
       const isActive = Boolean(href && href === current);
-      if (link.classList.contains('dropdown-link-row')) {
-        link.classList.toggle('is-active', isActive);
-      } else {
-        link.classList.toggle('text-[#FF3130]', isActive);
-        link.classList.toggle('bg-red-50/60', isActive);
-        link.classList.toggle('font-semibold', isActive);
-        link.classList.toggle('text-slate-700', !isActive);
-      }
+      link.classList.toggle('is-active', isActive);
       if (isActive) {
         link.setAttribute('aria-current', 'page');
       } else {
@@ -566,36 +496,6 @@ const resourcesDropdown = [
   }
   updateActiveServiceLink();
   document.addEventListener('astro:page-load', updateActiveServiceLink);
-
-  document.addEventListener('keydown', (event) => {
-    if (!menuOpen || !menu) return;
-
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      setMenuState(false);
-      return;
-    }
-
-    if (event.key !== 'Tab') return;
-    const focusableElements = Array.from(
-      menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
-    );
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
-    if (!firstElement || !lastElement) return;
-
-    if (event.shiftKey && document.activeElement === firstElement) {
-      event.preventDefault();
-      lastElement.focus();
-    } else if (!event.shiftKey && document.activeElement === lastElement) {
-      event.preventDefault();
-      firstElement.focus();
-    }
-  });
-
-  desktopMedia.addEventListener('change', (event) => {
-    if (event.matches && menuOpen) setMenuState(false, false);
-  });
 
   let previousScroll = window.scrollY;
   let accumulatedScroll = 0;
@@ -612,7 +512,7 @@ const resourcesDropdown = [
     const currentDirection = Math.sign(delta);
     header.classList.toggle('is-scrolled', currentScroll > 20);
 
-    if (menuOpen || currentScroll <= 80) {
+    if (menu?.open || currentScroll <= 80) {
       header.classList.remove('header-hidden');
       accumulatedScroll = 0;
     } else if (currentDirection !== 0) {
