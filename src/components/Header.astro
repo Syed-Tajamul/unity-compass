@@ -256,7 +256,8 @@ const resourcesDropdown = [
 </header>
 
 <dialog id="mobile-menu" aria-label="Mobile navigation">
-  <div class="mobile-drawer flex h-full flex-col overflow-hidden bg-white">
+  <div class="mobile-scrim" aria-hidden="true"></div>
+  <div class="mobile-drawer flex flex-col overflow-hidden bg-white">
     <div class="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4">
       <a href="/" aria-label="Unity Compass - Home">
         <img
@@ -358,8 +359,14 @@ const resourcesDropdown = [
     box-shadow: 0 4px 16px -10px rgba(15, 39, 74, 0.3);
   }
 
+  /* Keep the underlying page at the same width when the modal locks scrolling. */
+  @media (max-width: 1023px) {
+    :global(html) { scrollbar-gutter: stable; }
+  }
+
   :global(html:has(#mobile-menu[open])) {
     overflow: hidden;
+    overscroll-behavior: none;
   }
 
   #mobile-menu {
@@ -375,24 +382,32 @@ const resourcesDropdown = [
     border: 0;
     background: transparent;
     overflow: hidden;
+    overflow: clip;
+    overscroll-behavior: none;
   }
 
-  #mobile-menu::backdrop {
+  /* Use a static dimming layer to avoid costly backdrop-filter repainting. */
+  #mobile-menu::backdrop { background: transparent; }
+
+  .mobile-scrim {
+    position: absolute;
+    inset: 0;
     background: rgb(7 25 44 / 48%);
-    backdrop-filter: blur(5px);
+    opacity: 1;
+    touch-action: none;
   }
 
   .mobile-drawer {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
     width: min(90%, 23rem);
-    margin-left: auto;
     border-radius: 1.5rem 0 0 1.5rem;
     padding-top: env(safe-area-inset-top);
     box-shadow: -12px 0 48px rgb(7 25 44 / 16%);
-    animation: drawer-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  @keyframes drawer-in {
-    from { transform: translateX(100%); }
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    isolation: isolate;
   }
 
   .mobile-row {
@@ -448,7 +463,6 @@ const resourcesDropdown = [
 
   @media (prefers-reduced-motion: reduce) {
     #main-header { transition: none; }
-    .mobile-drawer { animation: none; }
   }
 </style>
 
@@ -458,27 +472,94 @@ const resourcesDropdown = [
   const menu = document.querySelector<HTMLDialogElement>('#mobile-menu');
   const desktopMedia = window.matchMedia('(min-width: 1024px)');
 
-  menuButton?.addEventListener('click', () => {
+  const drawer = menu?.querySelector<HTMLElement>('.mobile-drawer');
+  const scrim = menu?.querySelector<HTMLElement>('.mobile-scrim');
+  const closeButton = document.getElementById('mobile-menu-close');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let closing = false;
+  let animations: Animation[] = [];
+
+  function cancelAnimations() {
+    animations.forEach(animation => animation.cancel());
+    animations = [];
+  }
+
+  function openMenu() {
+    if (!menu || !drawer || !scrim || menu.open || desktopMedia.matches) return;
+    closing = false;
+    cancelAnimations();
     header?.classList.remove('header-hidden');
-    menu?.showModal();
-    menuButton.setAttribute('aria-expanded', 'true');
+
+    // The native dialog lays out and focuses its fully visible controls first.
+    // Animate only the isolated drawer and dimming layer after showing it.
+    menu.showModal();
+    menuButton?.setAttribute('aria-expanded', 'true');
+    closeButton?.focus({ preventScroll: true });
+
+    if (!reduceMotion.matches && typeof drawer.animate === 'function') {
+      animations = [
+        drawer.animate(
+          [{ transform: 'translate3d(100%,0,0)' }, { transform: 'translate3d(0,0,0)' }],
+          { duration: 280, easing: 'cubic-bezier(0.22,1,0.36,1)' }
+        ),
+        scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }),
+      ];
+    }
+  }
+
+  function closeMenu(immediate = false) {
+    if (!menu?.open || !drawer || !scrim) return;
+    if (closing && !immediate) return;
+
+    // Continue from the current position if the user closes during opening.
+    const position = getComputedStyle(drawer).transform;
+    const opacity = getComputedStyle(scrim).opacity;
+    cancelAnimations();
+    if (immediate || reduceMotion.matches || typeof drawer.animate !== 'function') {
+      menu.close();
+      return;
+    }
+
+    closing = true;
+    const slideOut = drawer.animate(
+      [{ transform: position }, { transform: 'translate3d(100%,0,0)' }],
+      { duration: 200, easing: 'cubic-bezier(0.4,0,1,1)', fill: 'forwards' }
+    );
+    animations = [
+      slideOut,
+      scrim.animate([{ opacity }, { opacity: 0 }], { duration: 200, fill: 'forwards' }),
+    ];
+    slideOut.finished.then(() => {
+      if (closing && menu.open) menu.close();
+    }).catch(() => {});
+  }
+
+  menuButton?.addEventListener('click', openMenu);
+  closeButton?.addEventListener('click', () => closeMenu());
+  scrim?.addEventListener('click', () => closeMenu());
+
+  menu?.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeMenu();
   });
 
   menu?.addEventListener('click', (event) => {
-    const target = event.target;
-    if (target === menu || (target instanceof Element && target.closest('a, #mobile-menu-close'))) {
-      menu.close();
-    }
+    if (event.target instanceof Element && event.target.closest('a')) closeMenu(true);
   });
 
   menu?.addEventListener('close', () => {
+    if (menu.open) return;
+    closing = false;
+    cancelAnimations();
     menuButton?.setAttribute('aria-expanded', 'false');
     menu.querySelectorAll('details[open]').forEach(item => item.removeAttribute('open'));
-    menu.querySelector('nav')?.scrollTo(0, 0);
+    const nav = menu.querySelector('nav');
+    if (nav) nav.scrollTop = 0;
+    if (!desktopMedia.matches) menuButton?.focus({ preventScroll: true });
   });
 
   desktopMedia.addEventListener('change', (event) => {
-    if (event.matches) menu?.close();
+    if (event.matches) closeMenu(true);
   });
 
   function updateActiveServiceLink() {
