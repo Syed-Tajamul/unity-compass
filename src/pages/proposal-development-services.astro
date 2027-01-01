@@ -1,39 +1,12 @@
 ---
 export const prerender = true;
-/**
- * proposal-development-services.astro
- * 
- * Executive Federal Capture & Proposal Development Practice Page
- * Bespoke Implementation per User Instructions:
- * 1. Page Header (Top Center before Image):
- *    - Title: "Proposal Development Services" with continuous radiant color shimmer and soft initial reveal.
- *    - Subtle gradient accent line.
- * 2. Hero Image & Practice Areas Menu:
- *    - Unclipped showcase frame with object-contain and aspect-[2752/1536].
- *    - 5 Other Practice Areas (current practice excluded).
- *    - "Federal Practices" and "Active Practice" headers removed.
- *    - Hover state inherits the selected bluish pill style: deep blue gradient with white text.
- * 3. Narrative & 4 Square Value Cards (Below Section):
- *    - Headline: "With Unity Compass proposal writing expertise, you can increase your win rates and secure the contracts you deserve"
- *      placed directly BEFORE the narrative paragraph in the lower section!
- *    - Narrative paragraph on the left with 10+ YOE and higher win rate highlights.
- *    - 4 Center-aligned square cards in 2x2 grid (icon, title, desc centered, corner labels removed).
- * 4. Section 2 ("How We Deliver"):
- *    - Highly animated top-to-bottom vertical milestone timeline on Light Blue Blueprint canvas.
- *    - Connected by a radiant gradient spine line with opening aperture nodes (01-05) as you scroll into view.
- * 5. Section 3 ("What you get?"):
- *    - Pure White canvas with 4 shuttle cards (bottom-to-top color fill on hover) and scroll reveal animations.
- * 6. Section 4 ("Why UC?"):
- *    - Light Blue Blueprint canvas with 3 symmetrical cards, bring-to-front hover elevation and scroll reveal animations.
- * 7. Section 5 ("Ready to Win Your Next Government Contract?"):
- *    - Pure White canvas CTA section matching user screenshot with deep blue pill button and watermark.
- * 8. Initial Load & Scroll Animations matching Homepage throughout.
- * 9. Alternating backgrounds: White -> Blue -> White -> Blue -> White.
- */
 import { companyInfo } from '../data/company';
+import PracticeIntro from '../components/PracticeIntro.astro';
+import { serviceContent } from '../data/practices';
 import MainLayout from '../layouts/MainLayout.astro';
 import WaveDivider from '../components/WaveDivider.astro';
-import PracticeAreasMenu from '../components/PracticeAreasMenu.astro';
+
+const practice = serviceContent('proposal-development');
 
 // 4 Animated Square Cards (Centered icon, title, desc - corner labels removed per user request)
 const keySquareCards = [
@@ -91,64 +64,16 @@ const keySquareCards = [
   },
 ];
 
-// 5-Stage Delivery Process (Animated Top-to-Bottom Vertical Timeline with Interactive Opening Nodes)
-const deliverySteps = [
-  {
-    step: '01',
-    num: 1,
-    title: 'Opportunity Search',
-    desc: "Discover and pursue business opportunities that align with your company's vision and core competencies.",
-    icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
-    color: 'from-[#0C487A] to-[#1E40AF]',
-    iconColor: 'text-[#0C487A]',
-    bgTint: 'bg-blue-50',
-    badgeText: 'Milestone 01',
-  },
-  {
-    step: '02',
-    num: 2,
-    title: 'Go-No-Go Analysis',
-    desc: 'Make informed decisions with thorough capability, resource, and competitive win probability evaluation.',
-    icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
-    color: 'from-[#FF3130] to-[#DC2626]',
-    iconColor: 'text-[#FF3130]',
-    bgTint: 'bg-red-50',
-    badgeText: 'Milestone 02',
-  },
-  {
-    step: '03',
-    num: 3,
-    title: 'Proposal Development',
-    desc: 'Follow through a development approach that sets you apart with persuasive technical narratives and win themes.',
-    icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z',
-    color: 'from-[#1E40AF] to-[#2563EB]',
-    iconColor: 'text-[#1E40AF]',
-    bgTint: 'bg-indigo-50',
-    badgeText: 'Milestone 03',
-  },
-  {
-    step: '04',
-    num: 4,
-    title: 'Proposal Response And Review',
-    desc: 'Multi-stage color team reviews meeting the highest evaluation standards in the federal contracting industry.',
-    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
-    color: 'from-[#0C487A] to-[#2563EB]',
-    iconColor: 'text-[#0C487A]',
-    bgTint: 'bg-sky-50',
-    badgeText: 'Milestone 04',
-  },
-  {
-    step: '05',
-    num: 5,
-    title: 'Submission',
-    desc: 'Simplifying the entire submission process with timely, audit-defensible, and zero-defect delivery.',
-    icon: 'M12 19l9 2-9-18-9 18 9-2zm0 0v-8',
-    color: 'from-[#FF3130] to-[#0C487A]',
-    iconColor: 'text-[#FF3130]',
-    bgTint: 'bg-rose-50',
-    badgeText: 'Milestone 05',
-  },
-];
+// Timeline content follows the service brief.
+const deliverySteps = practice.items.map(({ label, text }, index) => ({
+  step: String(index + 1).padStart(2, '0'),
+  num: index + 1,
+  title: label,
+  desc: text,
+  badgeText: 'Milestone ' + String(index + 1).padStart(2, '0'),
+  bgTint: index % 2 ? 'bg-rose-50' : 'bg-blue-50',
+  iconColor: index % 2 ? 'text-[#D20F39]' : 'text-[#0C487A]',
+}));
 
 // What You Get (4 Deliverables with Shuttle Bottom-to-Top Animation)
 const deliverables = [
@@ -176,8 +101,9 @@ const deliverables = [
 ---
 
 <MainLayout
-  title="Proposal Development Services - Unity Compass"
-  description="With Unity Compass proposal writing expertise, you can increase your win rates and secure the contracts you deserve. Full lifecycle RFP capture, compliance, and submission."
+  title={practice.title}
+  description={practice.description}
+  canonicalUrl={new URL('/' + practice.slug + '/', Astro.site).href}
 >
   <div class="text-slate-800 overflow-hidden" id="proposal-page-root">
 
@@ -197,67 +123,8 @@ const deliverables = [
       <div class="max-w-7xl xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12 sm:space-y-16">
         
         <!-- ================================================================= -->
-        <!-- PART 1: PAGE TOP CENTERED HEADER (Before Image)                   -->
-        <!-- Has initial soft reveal blur dissipation matching Homepage Hero  -->
-        <!-- ================================================================= -->
-        <div class="text-center max-w-4xl mx-auto space-y-4">
-          <h1
-            id="service-hero-heading"
-            class="hero-heading-reveal text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight leading-tight text-[#0B2553]"
-          >
-            <span class="service-shimmer-center service-shimmer-line-1 inline-block pb-1">Proposal Development Services</span>
-          </h1>
-          <div class="w-24 h-1.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#1E40AF] to-[#FF3130] mx-auto hero-subheading-reveal"></div>
-        </div>
+        <PracticeIntro service={practice} />
 
-        <!-- ================================================================= -->
-        <!-- PART 2: SHOWCASE FRAME (Image ~68%) + PRACTICE MENU (~32%)        -->
-        <!-- Layout directly aligned with User Screenshot 1                    -->
-        <!-- ================================================================= -->
-        <div class="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-8 xl:gap-10">
-          
-          <!-- Image Column (~68% Width: Unclipped Graphic Artwork with Corner Badge 100% Visible) -->
-          <div class="w-full lg:w-[68%] relative flex justify-center items-center hero-image-reveal">
-            <div class="relative w-full group h-full flex flex-col justify-center">
-              
-              <!-- Soft Dynamic Ambient Glow Aura -->
-              <div class="absolute -inset-4 bg-gradient-to-tr from-[#0C487A]/20 via-[#1E40AF]/15 to-[#FF3130]/15 rounded-3xl blur-2xl pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true"></div>
-              
-              <!-- Refined Image Window Frame (object-contain with natural aspect ratio to eliminate clipping) -->
-              <div class="relative rounded-3xl overflow-hidden border border-slate-200/90 bg-white shadow-[0_20px_50px_-12px_rgba(11,37,83,0.16)] w-full">
-                
-                <img
-                  src="/images/services/proposal-development.jpg"
-                  alt="Proposal Development & Federal Bid Support"
-                  class="w-full h-auto aspect-[2752/1536] object-contain object-center group-hover:scale-[1.015] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] select-none block"
-                  width="2752"
-                  height="1536"
-                  loading="eager"
-                />
-
-                <!-- High-End Specular Glass Sheen Overlay -->
-                <div class="absolute inset-0 bg-gradient-to-tr from-black/5 via-transparent to-white/10 pointer-events-none"></div>
-
-                <!-- Glowing Top Accent Line on Hover -->
-                <div class="absolute inset-x-0 top-0 h-1.5 rounded-t-3xl bg-gradient-to-r from-[#0C487A] via-[#1E40AF] to-[#FF3130] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Practice Areas Menu Column (~32% Width: Contrageix-style vertical list with active royal blue pill) -->
-          <div class="w-full lg:w-[32%] flex flex-col justify-center hero-menu-reveal">
-            <PracticeAreasMenu activeId="proposal-development" />
-          </div>
-
-        </div>
-
-        <!-- ================================================================= -->
-        <!-- PART 3: HEADLINE + NARRATIVE (56%) + 4 SQUARES (44%) IN BELOW ROW -->
-        <!-- Per user request: Headline is placed directly before narrative!   -->
-        <!-- Uses smooth scroll-reveal matching Homepage motion                -->
-        <!-- ================================================================= -->
         <div class="pt-8 sm:pt-10 border-t border-slate-100 flex flex-col lg:flex-row items-center gap-10 lg:gap-12 xl:gap-14">
           
           <!-- Narrative Column (~56% Width: Headline placed before narrative with exact highlights) -->
@@ -265,12 +132,12 @@ const deliverables = [
             
             <!-- Headline positioned directly before the narrative text per user request -->
             <h2 class="text-xl sm:text-2xl lg:text-[1.65rem] font-bold text-[#0B2553] leading-snug sm:leading-[1.42]">
-              With Unity Compass proposal writing expertise, you can increase your win rates and secure the contracts you deserve
+              {practice.heading}
             </h2>
             <div class="w-16 h-1 rounded-full bg-gradient-to-r from-[#0C487A] to-[#FF3130] mb-3"></div>
 
-            <p class="text-base sm:text-lg text-slate-600 leading-[2] sm:leading-[2.05] font-normal pt-1">
-              Federal procurement is complex, especially if you’re new to it. We manage your entire RFP process, from pipeline to submission, with <strong class="font-bold text-[#0C487A]">10+ years of Government Business Development Capture experience.</strong> Our automated, specialized approach creates compliant, credible proposals with precision at every step, from identifying the right opportunity to crafting a persuasive response. We write your executive summary, technical approach, project management plan, and pricing strategy, and make sure every proposal meets each agency’s documentation and formatting standards, eliminating disqualification risks before submission. The result: a stronger brand, a robust pipeline, and a <strong class="font-bold text-[#FF3130]">higher win rate.</strong>
+            <p class="text-base sm:text-lg text-slate-600 leading-[1.85] pt-1">
+              {practice.paragraph}
             </p>
 
           </div>
@@ -352,7 +219,7 @@ const deliverables = [
         <!-- Header: Heading, Accent Line & Subtitle with Scroll Reveal -->
         <div class="text-center max-w-3xl mx-auto space-y-3 mb-16 sm:mb-20 reveal-on-scroll">
           <h2 id="delivery-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-normal">
-            <span class="service-shimmer-center service-shimmer-line-1 block pb-1.5 pt-0.5">How We Deliver</span>
+            <span class="service-shimmer-center service-shimmer-line-1 block pb-1.5 pt-0.5">{practice.section}</span>
           </h2>
           <div class="w-24 h-1.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#1E40AF] to-[#FF3130] mx-auto mt-4 mb-5"></div>
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
@@ -664,7 +531,7 @@ const deliverables = [
             rel="noopener noreferrer"
             class="inline-flex items-center justify-between gap-4 pl-7 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#103E6B] to-[#1E40AF] text-white font-bold text-base sm:text-lg shadow-[0_12px_28px_-6px_rgba(12,72,122,0.45)] hover:shadow-[0_18px_36px_-6px_rgba(12,72,122,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 group"
           >
-            <span>Book a Strategic Call</span>
+            <span>{practice.cta}</span>
             <span class="w-9 h-9 rounded-full bg-white text-[#0C487A] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

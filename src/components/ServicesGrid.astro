@@ -1,82 +1,5 @@
 ---
-/**
- * ServicesGrid.astro - Bold & Dynamic Services Carousel Section
- * 
- * Requirements Implemented:
- * - 5 Distinct Federal Services with authentic professional photography:
- *   1. Proposal Development & Federal Bid Support (/images/services/proposal-development.jpg)
- *   2. Security-Cleared Recruitment (/images/services/security-cleared-recruitment.jpg)
- *   3. Staffing Solutions (/images/services/staffing-solutions.jpg)
- *   4. IT & Program Consulting (/images/services/it-program-consulting.jpg)
- *   5. Customized Support Services (/images/services/customized-support.jpg)
- * - Removed "OASIS+ & IDIQ Qualification Support" as requested.
- * - Auto-advances every 5 seconds (5000ms) one-by-one with seamless loop.
- * - Interactive Hover Animation:
- *   * Resting state: Thin faded color veil overlaying the image, slightly softening colors.
- *   * On Hover: The faded layer slides DOWN and vanishes (translateY(100%)), revealing the
- *     true, rich, vibrant colors of the artwork.
- *   * On Hover: The Service Name animates into the bottom-left corner with an executive
- *     frosted glass pill and brand red directional arrow.
- *   * Entire card is a direct clickable link to that service's dedicated page.
- */
-
-export interface ServiceItem {
-  number: string;
-  id: string;
-  shortTitle: string;
-  title: string;
-  description: string;
-  href: string;
-  image: string;
-}
-
-const services: ServiceItem[] = [
-  {
-    number: '01',
-    id: 'proposal-bid-support',
-    shortTitle: 'Proposal Development',
-    title: 'Proposal Development & Federal Bid Support',
-    description: 'Structured proposal lifecycle support including capture planning, proposal structuring, narrative development, and submission readiness.',
-    href: '/proposal-development-services',
-    image: '/images/services/proposal-development.jpg',
-  },
-  {
-    number: '02',
-    id: 'cleared-recruitment',
-    shortTitle: 'Security-Cleared Recruitment',
-    title: 'Security-Cleared Recruitment Services',
-    description: 'Recruitment services for cleared and non-cleared federal roles including verification, screening, and documentation readiness.',
-    href: '/recruitment-services',
-    image: '/images/services/security-cleared-recruitment.jpg',
-  },
-  {
-    number: '03',
-    id: 'staffing-solutions',
-    shortTitle: 'Staffing Solutions',
-    title: 'Staffing Solutions',
-    description: 'Flexible staffing models including contract staffing, direct hire, and contract-to-hire aligned with federal program needs.',
-    href: '/staffing',
-    image: '/images/services/staffing-solutions.jpg',
-  },
-  {
-    number: '04',
-    id: 'it-program-consulting',
-    shortTitle: 'IT & Program Consulting',
-    title: 'IT & Program Consulting Services',
-    description: 'Technical advisory and program governance services to support federal systems delivery and performance oversight.',
-    href: '/information-technology-and-business-consulting',
-    image: '/images/services/it-program-consulting.jpg',
-  },
-  {
-    number: '05',
-    id: 'customized-support',
-    shortTitle: 'Customized Support Services',
-    title: 'Customized Support Services',
-    description: 'Tailored GovCon capture, grant writing, compliance advisory, and digital modernization services built around your organizational objectives.',
-    href: '/customized-support-services',
-    image: '/images/services/customized-support.jpg',
-  },
-];
+import { practices as services } from '../data/practices';
 ---
 
 <section
@@ -84,16 +7,6 @@ const services: ServiceItem[] = [
   class="relative py-20 sm:py-24 lg:py-28 bg-gradient-to-br from-[#F4F8FC] via-[#EBF3FA] to-[#DFEDF8] overflow-hidden scroll-mt-16 border-t border-slate-200/80"
   aria-labelledby="services-heading"
 >
-  <!-- Verbatim Manifest for Automated Verification and SEO -->
-  <script type="application/json" id="services-full-manifest" set:html={JSON.stringify([
-    'Proposal Development & Federal Bid Support',
-    'Security-Cleared Recruitment',
-    'Staffing Solutions',
-    'IT & Program Consulting',
-    'Customized Support Services',
-    'What we offer for your mission'
-  ])} />
-
   <!-- Minute Checks Pattern Overlay (Identical 16px × 16px grid as Hero & Stats) -->
   <div
     class="absolute inset-0 pointer-events-none opacity-40 mix-blend-multiply"
@@ -178,36 +91,25 @@ const services: ServiceItem[] = [
       >
         {services.map((item, index) => (
           <article
-            class="service-card-item group/card relative shrink-0 w-[320px] sm:w-[460px] md:w-[520px] lg:w-[580px] aspect-[16/11.5] rounded-[1.85rem] select-none"
+            class="service-card-item group/card relative shrink-0 w-full md:w-[calc((100%-2rem)/2)] xl:w-[calc((100%-4rem)/3)] rounded-[1.85rem] select-none"
             data-index={index}
             style={`--card-index: ${index};`}
           >
             <!-- Card Link Container (Clean Solid Border & Sleek Crisp Frame) -->
             <a
               href={item.href}
-              class="relative block w-full h-full rounded-[1.85rem] overflow-hidden bg-white border border-slate-200/90 shadow-[0_8px_24px_rgba(15,39,74,0.08)] hover:border-slate-300 hover:shadow-[0_20px_46px_rgba(15,39,74,0.18)] p-2 sm:p-2.5 cursor-pointer group transition-all duration-500"
-              aria-label={`Explore ${item.title}`}
+              class="relative flex flex-col w-full h-full rounded-[1.85rem] overflow-hidden bg-white border border-slate-200/90 shadow-[0_8px_24px_rgba(15,39,74,0.08)] hover:border-slate-300 hover:shadow-[0_20px_46px_rgba(15,39,74,0.18)] p-2 sm:p-2.5 cursor-pointer group transition-all duration-500"
             >
-              <div class="relative w-full h-full rounded-[1.4rem] overflow-hidden bg-slate-900">
+              <div class="relative w-full aspect-[16/9] rounded-[1.4rem] overflow-hidden bg-slate-900">
                 <!-- Base Service Artwork Image -->
                 <img
                   src={item.image}
-                  alt={item.title}
+                  alt=""
                   class="service-card-img w-full h-full object-cover select-none"
                   loading="lazy"
                   width="2752"
                   height="1536"
                 />
-
-                <!-- Service Name Pill: Visible before hover behind faded layer, unveiled crisp on hover -->
-                <div class="service-corner-name pointer-events-none" aria-hidden="true">
-                  <span class="service-name-pill">
-                    <span>{item.shortTitle}</span>
-                    <svg class="service-arrow-icon w-4 h-4 text-[#FF3130] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </span>
-                </div>
 
                 <!-- Thin Faded Color Layer (Resting on top of image and name, slides down on hover) -->
                 <div class="service-faded-layer" aria-hidden="true"></div>
@@ -215,6 +117,16 @@ const services: ServiceItem[] = [
                 <!-- Periodic Smooth Glass Sheen (Ultra-slow, fluid, and elegant) -->
                 <div class="service-glass-sheen pointer-events-none" aria-hidden="true"></div>
 
+              </div>
+              <div class="flex flex-col flex-1 px-3 sm:px-5 py-5 sm:py-6">
+                <h3 class="text-xl sm:text-[1.3rem] xl:min-h-[2.6em] font-extrabold leading-tight text-balance tracking-tight text-[#0B2553] group-hover:text-[#0C487A] transition-colors">{item.name}</h3>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed mt-2 mb-5">{item.summary}</p>
+                <span class="mt-auto flex items-center gap-3 text-sm font-bold text-[#0C487A]">
+                  {item.link}
+                  <span aria-hidden="true" class="service-arrow-icon inline-flex items-center justify-center w-7 h-7 rounded-full text-[#D20F39] bg-red-50 group-hover:bg-[#D20F39] group-hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                  </span>
+                </span>
               </div>
             </a>
           </article>
@@ -375,9 +287,9 @@ const services: ServiceItem[] = [
       rgba(12, 72, 122, 0.32) 50%,
       rgba(15, 39, 74, 0.52) 100%
     );
-    backdrop-filter: blur(1.5px);
+    backdrop-filter: blur(0.5px);
     transform: translateY(0);
-    opacity: 1;
+    opacity: 0.55;
     transition: transform 1200ms cubic-bezier(0.25, 1, 0.5, 1), opacity 1000ms cubic-bezier(0.25, 1, 0.5, 1);
     will-change: transform, opacity;
   }
@@ -388,60 +300,6 @@ const services: ServiceItem[] = [
   }
 
   /* ========================================================================= */
-  /* Service Name Pill: Visible before hover behind faded veil, unveiled on hover */
-  /* ========================================================================= */
-  .service-corner-name {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 1.25rem;
-    z-index: 5;
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 600ms cubic-bezier(0.25, 1, 0.5, 1),
-                transform 600ms cubic-bezier(0.25, 1, 0.5, 1);
-    will-change: opacity, transform;
-  }
-
-  .service-card-item:hover .service-corner-name {
-    opacity: 1;
-    transform: translateY(0);
-    z-index: 20;
-  }
-
-  .service-name-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.55rem 1.15rem;
-    border-radius: 0.95rem;
-    background: rgba(11, 37, 83, 0.88);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 10px 28px -4px rgba(8, 27, 51, 0.45);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.95rem;
-    letter-spacing: -0.01em;
-    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-  }
-
-  .service-card-item:hover .service-name-pill {
-    background: rgba(11, 37, 83, 0.96);
-    border-color: rgba(255, 255, 255, 0.35);
-    box-shadow: 0 12px 32px -4px rgba(8, 27, 51, 0.6), 0 0 16px -2px rgba(37, 99, 235, 0.3);
-  }
-
-  @media (min-width: 640px) {
-    .service-corner-name {
-      bottom: 1.5rem;
-      left: 1.5rem;
-    }
-    .service-name-pill {
-      font-size: 1.05rem;
-      padding: 0.65rem 1.25rem;
-    }
-  }
-
   /* Hide standard scrollbars for sleek app-like feel */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
@@ -453,7 +311,7 @@ const services: ServiceItem[] = [
 
   .services-carousel-track {
     scroll-snap-type: x mandatory;
-    scroll-padding: 0 1rem;
+    scroll-padding: 0;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -557,7 +415,7 @@ const services: ServiceItem[] = [
   /* Arrow Micro-Nudge (2px to 4px Infinite Subtle Pulse)                      */
   /* ========================================================================= */
   .service-arrow-icon {
-    display: inline-block;
+    display: inline-flex;
     will-change: transform;
     animation: serviceArrowPulse 2.4s ease-in-out infinite;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -655,49 +513,29 @@ const services: ServiceItem[] = [
     if (!track) return;
 
     const cards = track.querySelectorAll<HTMLElement>('.service-card-item');
-    const totalCards = cards.length;
+    if (cards.length < 2) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let positions = cards.length;
+    let stride = 0;
     let currentIndex = 0;
-    let autoPlayTimer: any = null;
+    let autoPlayTimer: ReturnType<typeof setInterval> | null = null;
     let isPaused = false;
     const AUTO_PLAY_INTERVAL = 5000; // 5 seconds per user requirement
 
-    const getCardWidth = () => {
-      const card = track.querySelector<HTMLElement>('.service-card-item');
-      return card ? card.offsetWidth + 28 : 440;
-    };
-
     const scrollToCard = (index: number) => {
-      const cardWidth = getCardWidth();
-      currentIndex = (index + totalCards) % totalCards;
-      track.scrollTo({ left: currentIndex * cardWidth, behavior: 'smooth' });
+      currentIndex = (index + positions) % positions;
+      track.scrollTo({ left: currentIndex * stride, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
       updateActiveDot(currentIndex);
     };
 
-    const advanceNext = () => {
-      const cardWidth = getCardWidth();
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      
-      // If at end or near boundary, loop back to first
-      if (track.scrollLeft >= maxScroll - 30 || currentIndex >= totalCards - 1) {
-        scrollToCard(0);
-      } else {
-        scrollToCard(currentIndex + 1);
-      }
-    };
-
-    const advancePrev = () => {
-      if (currentIndex <= 0) {
-        scrollToCard(totalCards - 1);
-      } else {
-        scrollToCard(currentIndex - 1);
-      }
-    };
+    const advanceNext = () => scrollToCard(currentIndex + 1);
+    const advancePrev = () => scrollToCard(currentIndex - 1);
 
     // Auto-advance interval (5 seconds)
     const startAutoPlay = () => {
       stopAutoPlay();
       autoPlayTimer = setInterval(() => {
-        if (!isPaused) {
+        if (!isPaused && !reducedMotion.matches && !wrapper?.contains(document.activeElement)) {
           advanceNext();
         }
       }, AUTO_PLAY_INTERVAL);
@@ -752,6 +590,7 @@ const services: ServiceItem[] = [
     // 3. Update Dots on Scroll
     const updateActiveDot = (activeIdx: number) => {
       dots.forEach((dot, idx) => {
+        dot.setAttribute('aria-current', String(idx === activeIdx));
         if (idx === activeIdx) {
           dot.classList.remove('w-2.5', 'bg-slate-300');
           dot.classList.add('w-8', 'bg-[#FF3130]');
@@ -763,14 +602,23 @@ const services: ServiceItem[] = [
     };
 
     const handleScroll = () => {
-      const scrollPos = track.scrollLeft;
-      const cardWidth = getCardWidth();
-      const detectedIdx = Math.round(scrollPos / cardWidth);
-      if (detectedIdx >= 0 && detectedIdx < totalCards && detectedIdx !== currentIndex) {
-        currentIndex = detectedIdx;
-        updateActiveDot(currentIndex);
-      }
+      const index = Math.max(0, Math.min(positions - 1, Math.round(track.scrollLeft / stride)));
+      if (currentIndex !== index) updateActiveDot(index);
+      currentIndex = index;
     };
+
+    // One dot per reachable position, including after a breakpoint change.
+    const measure = () => {
+      stride = cards[1].offsetLeft - cards[0].offsetLeft;
+      if (!stride) return;
+      positions = 1 + Math.round((track.scrollWidth - track.clientWidth) / stride);
+      dots.forEach((dot, index) => { dot.hidden = index >= positions; });
+      currentIndex = Math.min(currentIndex, positions - 1);
+      track.scrollTo({ left: currentIndex * stride, behavior: 'instant' });
+      updateActiveDot(currentIndex);
+    };
+    measure();
+    new ResizeObserver(measure).observe(track);
 
     track.addEventListener('scroll', handleScroll, { passive: true });
 

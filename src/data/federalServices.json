@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "proposal-development",
+    "name": "Proposal Development & Capture",
+    "summary": "Full-lifecycle federal proposal writing services, compliance matrices, and Pink/Red Team reviews for RFPs, GWACs, and BPAs.",
+    "link": "Explore Proposal Services",
+    "image": "/images/services/proposal-development.jpg",
+    "title": "Federal Proposal Writing Services & RFP Support | Unity Compass",
+    "description": "Full-lifecycle federal proposal writing services, government capture management, and GWAC/BPA support for small and mid-sized contractors.",
+    "h1": "Federal Proposal Writing Services Built for Strict Evaluator Scoring",
+    "sub": "From early capture planning to final desktop publishing, we manage your RFP response so your subject matter experts can stay focused on active contracts.",
+    "cta": "Request Proposal Support",
+    "heading": "Stop Scrapping Proposals Together at the Last Minute",
+    "paragraph": "Rushed bids leave points on the table. When your technical leads are writing volumes at midnight, compliance gaps slip through and win themes get buried. Unity Compass provides structured federal RFP proposal support that turns your raw technical capabilities into clear, compliant, high-scoring volumes. We specialize in government proposal writing services for small businesses and growing mid-tiers competing against established primes.",
+    "section": "How We Run Your Proposal Lifecycle",
+    "items": [
+      {
+        "label": "Federal Capture Planning and Win Strategy Consulting",
+        "text": "We shape the deal months before release—identifying agency pain points, analyzing competitors, and structuring teaming agreements."
+      },
+      {
+        "label": "Government Capture Management",
+        "text": "Gate reviews, PWin scoring, and call plans that keep your pipeline focused on winnable work."
+      },
+      {
+        "label": "RFP Shredding & Compliance Matrices",
+        "text": "Within 24 to 48 hours of release, every \"shall\" and \"will\" requirement in Sections L and M is mapped to a section owner."
+      },
+      {
+        "label": "Technical, Management & Past Performance Volumes",
+        "text": "Clear, plain-English drafting backed by graphics that let evaluators verify your strengths in seconds."
+      },
+      {
+        "label": "GWAC and BPA Proposal Help",
+        "text": "End-to-end management for complex, multi-volume schedules and blanket purchase agreements where a single missing attachment means automatic disqualification."
+      },
+      {
+        "label": "Independent Color Team Reviews",
+        "text": "Unfiltered Pink Team and Red Team audits scored against the exact evaluation criteria in the solicitation."
+      }
+    ]
+  },
+  {
+    "slug": "oasis-plus-idiq-support",
+    "name": "OASIS+ & IDIQ Support",
+    "summary": "Readiness assessments, qualifying project scoring, and eligibility packages built to clear strict multi-award thresholds.",
+    "link": "Explore OASIS+ Support",
+    "image": "/images/hero-bg.jpg",
+    "title": "OASIS+ Consulting Services & IDIQ Qualification Support | Unity Compass",
+    "description": "Maximize your domain score. Unity Compass provides OASIS+ consulting services, readiness assessments, and IDIQ qualification support for federal contractors.",
+    "h1": "OASIS+ Consulting Services That Maximize Your Qualifying Score",
+    "sub": "Qualifying for major multi-award vehicles comes down to verifiable math and airtight documentation. We audit, assemble, and validate your submission before you file.",
+    "cta": "Book an OASIS+ Readiness Review",
+    "heading": "Do Not Lose Points on Documentation Errors",
+    "paragraph": "On self-scoring vehicles like OASIS+, evaluators do not give you the benefit of the doubt. If a project narrative does not match the exact NAICS code, dollar threshold, or period of performance on your FPDS record, those points disappear. Unity Compass provides hands-on IDIQ qualification support to help you claim every point you have earned.",
+    "section": "What Our Vehicle Support Covers",
+    "items": [
+      {
+        "label": "OASIS+ Readiness Assessment and Eligibility Package Support",
+        "text": "A complete gap analysis of your corporate experience, financial systems, and certifications against target domains."
+      },
+      {
+        "label": "How to Prepare Qualifying Projects for OASIS+ Domain Scoring",
+        "text": "We audit your past contracts, verify FPDS data, align scope statements to domain criteria, and draft concise project verification narratives."
+      },
+      {
+        "label": "Joint Venture & CTA Structuring",
+        "text": "Guidance on combining past performance and capabilities across Mentor-Protégé JVs and Contractor Team Arrangements without triggering affiliation flags."
+      },
+      {
+        "label": "Final Pre-Submission Audit",
+        "text": "A line-by-line verification of every J.P-series attachment, customer signature, and cost/price template before upload."
+      }
+    ]
+  },
+  {
+    "slug": "staffing-solutions",
+    "name": "Cleared & Contract Staffing",
+    "summary": "Security cleared recruitment and contract-to-hire staffing for defense and civilian programs that require Day-1 readiness.",
+    "link": "Explore Staffing Solutions",
+    "image": "/images/services/security-cleared-recruitment.jpg",
+    "title": "Security Cleared Recruitment & Government Contract Staffing | Unity Compass",
+    "description": "Security cleared recruitment and flexible contract staffing for federal defense and civilian programs. Vetted Secret and TS/SCI talent ready before and after award.",
+    "h1": "Security Cleared Recruitment for Federal Defense and Civilian Programs",
+    "sub": "Whether you need signed Letters of Commitment for a live proposal or rapid post-award hiring, we deliver vetted, clearance-verified professionals who meet strict LCAT rules.",
+    "cta": "Submit a Staffing Requirement",
+    "heading": "Staffing Is a Proposal Requirement—Not Just an HR Task",
+    "paragraph": "In federal contracting, an unstaffed billet costs you revenue on Day 1, and an unqualified Key Personnel resume can sink your technical score before award. As a dedicated security cleared recruitment agency for federal contractors, Unity Compass recruits specifically around Performance Work Statement (PWS) mandates.",
+    "section": "Cleared & Non-Cleared Staffing Capabilities",
+    "items": [
+      {
+        "label": "Cleared IT Staffing Agency",
+        "text": "Targeted sourcing for Secret, Top Secret, and TS/SCI engineers, cyber analysts, cloud architects, and program managers."
+      },
+      {
+        "label": "Pre-Award Key Personnel & LOCs",
+        "text": "We identify, vet, and lock in qualified Key Personnel with signed Letters of Commitment ahead of your proposal deadline."
+      },
+      {
+        "label": "Security Clearance Verification Staffing",
+        "text": "Every candidate undergoes thorough clearance status checks (DISS/Scattered Castles verification via your FSO) alongside strict education and years-of-experience audits against contract LCATs."
+      },
+      {
+        "label": "Contract to Hire Federal Staffing",
+        "text": "Test technical fit and mission alignment on active task orders before converting critical roles to full-time W-2 staff."
+      },
+      {
+        "label": "Flexible Contract Staffing for Federal Defense Programs",
+        "text": "Scale headcount up or down quickly during surge periods, bridge contracts, and new task order kickoffs."
+      }
+    ]
+  },
+  {
+    "slug": "compliance-and-it",
+    "name": "Compliance & Federal IT Consulting",
+    "summary": "Audit-ready contract compliance management and public-sector IT program governance that protect your margins after award.",
+    "link": "Explore Compliance & IT",
+    "image": "/images/services/it-program-consulting.jpg",
+    "title": "Federal IT Consulting Firm & Contract Compliance | Unity Compass",
+    "description": "Audit-ready contract compliance management and IT program governance consulting for defense, civilian, and public sector contractors.",
+    "h1": "Audit-Ready Contract Compliance & Public Sector IT Governance",
+    "sub": "Winning the contract is only half the job. We help federal contractors maintain clean compliance records and run disciplined IT programs that earn strong CPARS ratings.",
+    "cta": "Talk to a Compliance Advisor",
+    "heading": "Protect Your Margins and Your CPARS Ratings",
+    "paragraph": "Rapid growth in the federal space often exposes gaps in back-office compliance and program delivery. A single DCAA finding, missed FAR/DFARS flow-down, or slipping IT milestone can stall future awards. Unity Compass brings practical structure to both your contract administration and your technical delivery.",
+    "section": "Advisory & Governance Services",
+    "items": [
+      {
+        "label": "Audit Ready Contract Compliance Management for GovCon",
+        "text": "Ongoing oversight of FAR/DFARS clauses, subcontracting plans, invoicing rules, and Small Business Administration (SBA) limitations on subcontracting."
+      },
+      {
+        "label": "Federal Contract Compliance Audit",
+        "text": "Mock audits and pre-award accounting/system readiness checks so you are prepared before government auditors arrive."
+      },
+      {
+        "label": "Defense and Civilian IT Consulting",
+        "text": "Practical technical advisory supporting modernization, cloud migration, and cybersecurity mandates across federal agencies."
+      },
+      {
+        "label": "IT Program Governance Consulting for Public Sector Agencies",
+        "text": "Establishing clear PMO reporting, risk registers, SLA tracking, and Agile/DevSecOps delivery controls that keep agency stakeholders confident from kickoff through closeout."
+      }
+    ]
+  }
+]

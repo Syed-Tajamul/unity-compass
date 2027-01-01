@@ -1,25 +1,12 @@
 ---
 export const prerender = true;
-/**
- * recruitment-services.astro
- * 
- * Executive Security-Cleared & Non-Cleared Recruitment Practice Page
- * Bespoke Implementation per User Specification:
- * 
- * 1. Palette: Strictly Unity Compass Blue (#0C487A, #0B2553, #1E40AF) with clean white and slate.
- * 2. Header: "Security-Cleared Recruitment" with radiant color shimmer.
- * 3. Hero: Unclipped graphic showcase frame (aspect-[2752/1536]) + Practice Areas Menu.
- * 4. Narrative: "Your Partner in Federal Recruitment Services" + direct HubSpot "Book a Meeting" button.
- * 5. Section 2 ("Our Expertise"): 3 Clean Cards with Prism Spotlight Stage animation.
- * 6. Section 3 ("Who We Serve"): Clean side-by-side executive cards (SMBs vs Government Contractors) - NO hidden tabs!
- * 7. Section 4 ("How We Support Our Clients"): Shuttle bottom-to-top blue fill cards.
- * 8. Section 5 ("Agencies We've Successfully Recruited For"): Compact, prestigious agency trust carousel / grid.
- * 9. Section 6: Direct recruitment action CTA banner.
- */
 import { companyInfo } from '../data/company';
+import PracticeIntro from '../components/PracticeIntro.astro';
+import { serviceContent } from '../data/practices';
 import MainLayout from '../layouts/MainLayout.astro';
 import WaveDivider from '../components/WaveDivider.astro';
-import PracticeAreasMenu from '../components/PracticeAreasMenu.astro';
+
+const practice = serviceContent('staffing-solutions');
 
 // 4 Animated Square Cards: Recruitment Capabilities (Matching Brand Blue Palette)
 const recruitmentCapabilities = [
@@ -77,33 +64,21 @@ const recruitmentCapabilities = [
   },
 ];
 
-// Section 2: Our Expertise (3 High-End Prism Spotlight Cards - Pure Brand Blue)
-const expertiseList = [
-  {
-    title: 'Security-Cleared Recruitment',
-    desc: 'A trusted partner for sourcing candidates with active clearances (Secret, Top Secret, TS/SCI, and Polygraph).',
-    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-    topBar: 'from-[#0C487A] via-[#103E6B] to-[#1E40AF]',
-    iconTheme: 'bg-blue-50 text-[#0C487A] group-hover:bg-[#0C487A] group-hover:text-white',
-    hoverTitle: 'group-hover:text-[#0C487A]',
-  },
-  {
-    title: 'Custom Talent Solutions',
-    desc: 'Tailored hiring strategies to meet your organization\'s unique goals.',
-    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
-    topBar: 'from-[#1E40AF] via-[#103E6B] to-[#0C487A]',
-    iconTheme: 'bg-indigo-50 text-[#1E40AF] group-hover:bg-[#1E40AF] group-hover:text-white',
-    hoverTitle: 'group-hover:text-[#1E40AF]',
-  },
-  {
-    title: 'Federal Hiring',
-    desc: 'Extensive experience in supporting DoD, DHS, and IC programs.',
-    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
-    topBar: 'from-[#0C487A] via-[#1E40AF] to-[#2563EB]',
-    iconTheme: 'bg-blue-50 text-[#0C487A] group-hover:bg-[#0C487A] group-hover:text-white',
-    hoverTitle: 'group-hover:text-[#0C487A]',
-  },
-];
+// Keep the existing spotlight interaction for all five staffing capabilities.
+const expertiseList = practice.items.map(({ label, text }, index) => ({
+  title: label,
+  desc: text,
+  icon: [
+    'M21 21l-5-5m2-6a8 8 0 11-16 0 8 8 0 0116 0z',
+    'M9 12l2 2 4-4m4 11H5V3h14v18z',
+    'M12 3l9 4v5c0 5-5 8-9 10-4-2-9-5-9-10V7l9-4zm-4 9 3 3 5-6',
+    'M3 7h18v13H3zM9 7V4h6v3M3 12h18M12 11v3',
+    'M3 18l6-6 4 4 8-10m-7 0h7v7',
+  ][index],
+  topBar: index % 2 ? 'from-[#1E40AF] to-[#0C487A]' : 'from-[#0C487A] to-[#1E40AF]',
+  iconTheme: 'bg-blue-50 text-[#0C487A] group-hover:bg-[#0C487A] group-hover:text-white',
+  hoverTitle: 'group-hover:text-[#0C487A]',
+}));
 
 // Section 3: Who We Serve - SMBs (All 6 exact user points)
 const smbPoints = [
@@ -205,8 +180,9 @@ const duplicatedAgencies = [...recruitedAgencies, ...recruitedAgencies];
 ---
 
 <MainLayout
-  title="Security-Cleared Recruitment - Unity Compass"
-  description="End-to-end federal recruitment services focused on permanent and long-term hiring for government programs requiring cleared and clearance-eligible professionals."
+  title={practice.title}
+  description={practice.description}
+  canonicalUrl={new URL('/' + practice.slug + '/', Astro.site).href}
 >
   <div class="text-slate-800 overflow-hidden" id="recruitment-page-root">
 
@@ -225,94 +201,23 @@ const duplicatedAgencies = [...recruitedAgencies, ...recruitedAgencies];
 
       <div class="max-w-7xl xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12 sm:space-y-16">
         
-        <!-- PART 1: PAGE TOP CENTERED HEADER (Before Image) -->
-        <div class="text-center max-w-4xl mx-auto space-y-4">
-          <h1
-            id="service-hero-heading"
-            class="hero-heading-reveal text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight leading-tight text-[#0B2553]"
-          >
-            <span class="service-shimmer-center service-shimmer-line-1 inline-block pb-1">Security-Cleared Recruitment</span>
-          </h1>
-          <div class="w-24 h-1.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#1E40AF] to-[#FF3130] mx-auto hero-subheading-reveal"></div>
-        </div>
+        <PracticeIntro service={practice} />
 
-        <!-- PART 2: SHOWCASE FRAME (Image ~68%) + PRACTICE MENU (~32%) -->
-        <div class="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-8 xl:gap-10">
-          
-          <!-- Image Column (~68% Width: Unclipped Graphic Artwork with Corner Badge 100% Visible) -->
-          <div class="w-full lg:w-[68%] relative flex justify-center items-center hero-image-reveal">
-            <div class="relative w-full group h-full flex flex-col justify-center">
-              
-              <!-- Soft Dynamic Ambient Glow Aura -->
-              <div class="absolute -inset-4 bg-gradient-to-tr from-[#0C487A]/20 via-[#1E40AF]/15 to-[#0C487A]/10 rounded-3xl blur-2xl pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true"></div>
-              
-              <!-- Refined Image Window Frame -->
-              <div class="relative rounded-3xl overflow-hidden border border-slate-200/90 bg-white shadow-[0_20px_50px_-12px_rgba(11,37,83,0.16)] w-full">
-                
-                <img
-                  src="/images/services/security-cleared-recruitment.jpg"
-                  alt="Security-Cleared Recruitment"
-                  class="w-full h-auto aspect-[2752/1536] object-contain object-center group-hover:scale-[1.015] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] select-none block"
-                  width="2752"
-                  height="1536"
-                  loading="eager"
-                />
-
-                <!-- High-End Specular Glass Sheen Overlay -->
-                <div class="absolute inset-0 bg-gradient-to-tr from-black/5 via-transparent to-white/10 pointer-events-none"></div>
-
-                <!-- Glowing Top Accent Line on Hover -->
-                <div class="absolute inset-x-0 top-0 h-1.5 rounded-t-3xl bg-gradient-to-r from-[#0C487A] via-[#103E6B] to-[#1E40AF] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Practice Areas Menu Column (~32% Width: Contrageix-style vertical list with active royal blue pill) -->
-          <div class="w-full lg:w-[32%] flex flex-col justify-center hero-menu-reveal">
-            <PracticeAreasMenu activeId="recruitment" />
-          </div>
-
-        </div>
-
-        <!-- PART 3: HEADLINE + NARRATIVE (56%) + 4 SQUARES (44%) IN BELOW ROW -->
         <div class="pt-8 sm:pt-10 border-t border-slate-100 flex flex-col lg:flex-row items-center gap-10 lg:gap-12 xl:gap-14">
           
           <!-- Narrative Column (~56% Width: Exact user headline & narrative paragraphs + HubSpot CTA) -->
           <div class="w-full lg:w-[56%] space-y-5 text-left reveal-on-scroll reveal-left">
             
             <h2 class="text-xl sm:text-2xl lg:text-[1.65rem] font-bold text-[#0B2553] leading-snug sm:leading-[1.42]">
-              Your Partner in Federal Recruitment Services
+              {practice.heading}
             </h2>
             <div class="w-16 h-1 rounded-full bg-gradient-to-r from-[#0C487A] to-[#FF3130] mb-3"></div>
 
-            <div class="space-y-4 pt-1">
-              <p class="text-base sm:text-lg text-slate-600 leading-[2] sm:leading-[2.05] font-normal">
-                Unity Compass provides end-to-end federal recruitment services focused on permanent and long-term hiring for government programs requiring cleared and clearance-eligible professionals. We manage the complete recruitment lifecycle from <strong class="font-bold text-[#0C487A]">clearance-aware sourcing and vetting</strong> to interviews, selection, and onboarding.
-              </p>
+            <p class="text-base sm:text-lg text-slate-600 leading-[1.85] pt-1">
+              {practice.paragraph}
+            </p>
 
-              <p class="text-base sm:text-lg text-slate-600 leading-[2] sm:leading-[2.05] font-normal">
-                Our recruiters understand federal hiring requirements, labor categories, and contract mandates. We source both active and passive cleared candidates through trusted networks, targeted outreach, and federal-focused recruiting channels to ensure access to <strong class="font-bold text-[#0C487A]">highly qualified talent.</strong>
-              </p>
-            </div>
-
-            <!-- Direct User Action Button: Book a Meeting (HubSpot) -->
-            <div class="pt-3">
-              <a
-                href={companyInfo.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-between gap-3.5 pl-6 pr-2 py-2 rounded-full bg-gradient-to-r from-[#0C487A] via-[#103E6B] to-[#1E40AF] text-white font-bold text-base shadow-[0_12px_28px_-6px_rgba(12,72,122,0.45)] hover:shadow-[0_18px_36px_-6px_rgba(12,72,122,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 group"
-              >
-                <span>Book a Meeting</span>
-                <span class="w-8 h-8 rounded-full bg-white text-[#0C487A] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </span>
-              </a>
-            </div>
+            <a href="/staffing/#staffing-models-heading" class="inline-flex font-bold text-[#0C487A] hover:underline">Explore staffing models &rarr;</a>
 
           </div>
 
@@ -392,16 +297,16 @@ const duplicatedAgencies = [...recruitedAgencies, ...recruitedAgencies];
         <!-- Section Header with Shimmer & Scroll Reveal -->
         <div class="text-center max-w-3xl mx-auto space-y-3 mb-14 sm:mb-16 reveal-on-scroll">
           <h2 id="expertise-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-normal">
-            <span class="service-shimmer-center service-shimmer-line-1 block pb-2 pt-0.5">Our Expertise</span>
+            <span class="service-shimmer-center service-shimmer-line-1 block pb-2 pt-0.5">{practice.section}</span>
           </h2>
           <div class="w-24 h-1.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#1E40AF] to-[#FF3130] mx-auto mt-3 mb-4"></div>
         </div>
 
-        <!-- 3 Cards: Prism Spotlight Stage Animation (Brand Blue Palette) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch" id="expertise-cards-grid">
+        <!-- Prism Spotlight Stage Animation (Brand Blue Palette) -->
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-6 max-w-6xl mx-auto items-stretch" id="expertise-cards-grid">
           {expertiseList.map((item, idx) => (
             <div
-              class="why-card-spotlight group relative p-7 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_12px_32px_-8px_rgba(11,37,83,0.12)] cursor-pointer overflow-hidden flex flex-col justify-start reveal-on-scroll"
+              class="md:col-span-2 md:[&:nth-child(n+4)]:col-span-3 why-card-spotlight group relative p-7 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_12px_32px_-8px_rgba(11,37,83,0.12)] cursor-pointer overflow-hidden flex flex-col justify-start reveal-on-scroll"
               style={`transition-delay: ${idx * 100}ms;`}
             >
               <!-- Radiant Top Accent Line -->
@@ -824,15 +729,13 @@ const duplicatedAgencies = [...recruitedAgencies, ...recruitedAgencies];
           Whether you need immediate security-cleared talent for a defense surge or permanent recruitment for national security programs, Unity Compass is ready to deliver.
         </p>
 
-        <!-- Primary Action Button: Direct HubSpot Meeting Booking -->
+        <!-- Staffing inquiry -->
         <div class="pt-4 flex items-center justify-center">
           <a
-            href={companyInfo.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/contact/#send-message"
             class="w-full sm:w-auto inline-flex items-center justify-between gap-4 pl-7 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#0C487A] via-[#103E6B] to-[#1E40AF] text-white font-bold text-base sm:text-lg shadow-[0_12px_28px_-6px_rgba(12,72,122,0.45)] hover:shadow-[0_18px_36px_-6px_rgba(12,72,122,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 group"
           >
-            <span>Book a Meeting</span>
+            <span>{practice.cta}</span>
             <span class="w-9 h-9 rounded-full bg-white text-[#0C487A] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

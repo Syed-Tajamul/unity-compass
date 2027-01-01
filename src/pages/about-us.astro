@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import { serviceLinks } from '../data/practices';
 import AboutIcon from '../components/AboutIcon.astro';
 import MainLayout from '../layouts/MainLayout.astro';
 import WaveDivider from '../components/WaveDivider.astro';
@@ -28,33 +29,33 @@ const differentiators = [
   },
 ] as const;
 
-const coreServices = [
+const capabilities = [
   {
     number: '01',
     title: 'Proposal Development Services',
     description: 'End-to-end support from opportunity identification and capture strategy through compliant writing, review, and submission.',
-    href: '/proposal-development-services',
+    href: '/proposal-development/',
     icon: 'FilePenLine',
   },
   {
     number: '02',
     title: 'Cleared Recruitment Services',
     description: 'Access to qualified cleared and non-cleared talent for federal, defense, and mission-critical programs.',
-    href: '/recruitment-services',
+    href: '/staffing-solutions/',
     icon: 'UserRoundSearch',
   },
   {
     number: '03',
     title: 'Staffing Solutions',
     description: 'Contract, contract-to-hire, and direct-hire staffing models for commercial and government clients.',
-    href: '/staffing',
+    href: '/staffing-solutions/',
     icon: 'BriefcaseBusiness',
   },
   {
     number: '04',
     title: 'IT & Business Consulting',
     description: 'Strategic technology and business solutions that improve efficiency, modernize operations, and support sustainable growth.',
-    href: '/information-technology-and-business-consulting',
+    href: '/compliance-and-it/',
     icon: 'MonitorCog',
   },
   {
@@ -73,21 +74,29 @@ const coreServices = [
   },
 ] as const;
 
+const practiceIcons = ['FilePenLine', 'BadgeCheck', 'UserRoundSearch', 'MonitorCog', 'SlidersHorizontal'];
+const coreServices = serviceLinks.map((service, index) => ({
+  ...service,
+  title: service.name,
+  number: String(index + 1).padStart(2, '0'),
+  icon: practiceIcons[index],
+}));
+
 const capabilityGroups = [
   {
     label: 'Pursuit & Funding',
     title: 'Build credible paths to opportunity',
-    services: [coreServices[0], coreServices[5]],
+    services: [capabilities[0], capabilities[5]],
   },
   {
     label: 'Talent',
     title: 'Put the right people behind the mission',
-    services: [coreServices[1], coreServices[2]],
+    services: [capabilities[1], capabilities[2]],
   },
   {
     label: 'Technology & Growth',
     title: 'Modernize operations and digital presence',
-    services: [coreServices[3], coreServices[4]],
+    services: [capabilities[3], capabilities[4]],
   },
 ] as const;
 
@@ -408,13 +417,13 @@ const aboutPageSchema = {
         </h2>
         <div class="mx-auto mt-4 h-1.5 w-24 rounded-full bg-gradient-to-r from-[#0C487A] via-[#1E40AF] to-[#FF3130]" aria-hidden="true"></div>
         <p class="mx-auto mt-5 max-w-2xl text-sm font-normal leading-relaxed text-slate-600 sm:text-base lg:text-[1.05rem]">
-          Six connected service areas give organizations the strategy, talent, technical capacity, and communications support required to move important work forward.
+          Five connected service areas give organizations the strategy, talent, technical capacity, and communications support required to move important work forward.
         </p>
       </div>
 
-      <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3" role="list">
+      <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-6" role="list">
         {coreServices.map((service, index) => (
-          <li class={`about-reveal about-delay-${Math.min(index + 1, 5)}`}>
+          <li class={`md:max-lg:last:col-span-2 lg:col-span-2 lg:[&:nth-child(n+4)]:col-span-3 about-reveal about-delay-${Math.min(index + 1, 5)}`}>
             <a
               href={service.href}
               class="service-radar-card group relative flex h-full min-h-72 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-7 shadow-[0_16px_45px_-24px_rgba(15,39,74,0.3)] transition duration-500 hover:-translate-y-1.5 hover:border-[#0C487A]/30 hover:shadow-[0_26px_55px_-20px_rgba(15,39,74,0.42)] focus-visible:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3130] focus-visible:ring-offset-4 sm:rounded-3xl sm:p-8"

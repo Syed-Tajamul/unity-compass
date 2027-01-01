@@ -1,33 +1,18 @@
 ---
-import { navigationLinks } from '../data/navigation';
+import { serviceLinks as servicesDropdown } from '../data/practices';
 import { companyInfo } from '../data/company';
 
 const currentPath = Astro.url.pathname;
 const normalizedCurrentPath = currentPath.replace(/\/$/, '') || '/';
 
-// 5 Core Service Practice Areas (OASIS+ qualification removed per user request)
-const servicesDropdown = [
-  {
-    name: 'Proposal Development Services',
-    href: '/proposal-development-services',
-  },
-  {
-    name: 'Security-Cleared Recruitment',
-    href: '/recruitment-services',
-  },
-  {
-    name: 'Staffing Solutions',
-    href: '/staffing',
-  },
-  {
-    name: 'IT & Business Consulting',
-    href: '/information-technology-and-business-consulting',
-  },
-  {
-    name: 'Customized Support Services',
-    href: '/customized-support-services',
-  },
-];
+const serviceAliases: Record<string, string> = {
+  '/proposal-development-services': '/proposal-development',
+  '/recruitment-services': '/staffing-solutions',
+  '/staffing': '/staffing-solutions',
+  '/information-technology-and-business-consulting': '/compliance-and-it',
+};
+const activeService = serviceAliases[normalizedCurrentPath] ?? normalizedCurrentPath;
+const isService = servicesDropdown.some(item => item.href.replace(/\/$/, '') === activeService);
 
 const resourcesDropdown = [
   {
@@ -44,6 +29,7 @@ const resourcesDropdown = [
 
 <header
   id="main-header"
+  data-active-service={isService ? activeService : undefined}
   class="sticky top-0 z-40 translate-y-0 border-b border-transparent bg-gradient-to-r from-[#F4F8FC] via-[#EBF3FA] to-[#DFEDF8] transition-[transform,background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
 >
   <!-- Subtle Minute Check Pattern Overlay -->
@@ -64,7 +50,7 @@ const resourcesDropdown = [
         <img
           src="/images/Green-Minimal-Travel-Business-Logo.png"
           alt="Unity Compass - Your Partner In Government Contracting Success"
-          class="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.01] block"
+          class="h-[clamp(1.6rem,8.8vw,2.5rem)] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.01] block"
           width="207"
           height="55"
         />
@@ -88,7 +74,7 @@ const resourcesDropdown = [
           <button
             type="button"
             class={`nav-link whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 rounded-md sm:rounded-lg text-[14px] font-semibold transition-colors cursor-pointer ${
-              currentPath.includes('proposal') || currentPath.includes('recruitment') || currentPath.includes('staffing') || currentPath.includes('consulting') || currentPath.includes('customized')
+              isService
                 ? 'text-[#FF3130] active font-bold'
                 : 'text-slate-800 hover:text-[#0C487A]'
             }`}
@@ -110,7 +96,7 @@ const resourcesDropdown = [
           <div class="nav-dropdown-panel absolute left-0 top-full -mt-1 w-[380px] sm:w-[420px] rounded-2xl bg-white p-2.5 shadow-[0_24px_50px_-10px_rgba(15,39,74,0.22),0_0_0_1px_rgba(15,39,74,0.08)] border border-slate-200 z-50">
             <div class="space-y-0.5">
               {servicesDropdown.map((service) => {
-                const isActive = service.href.replace(/\/$/, '') === normalizedCurrentPath;
+                const isActive = service.href.replace(/\/$/, '') === activeService;
                 return (
                   <a
                     href={service.href}
@@ -238,7 +224,7 @@ const resourcesDropdown = [
           href={companyInfo.bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-needle-red inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1 text-xs font-semibold rounded-full cursor-pointer"
+          class="btn-needle-red whitespace-nowrap inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1 text-xs font-semibold rounded-full cursor-pointer"
         >
           <span>Book Call</span>
           <span class="w-5 h-5 rounded-full bg-white text-[#FF3130] flex items-center justify-center">
@@ -320,7 +306,7 @@ const resourcesDropdown = [
         <button
           type="button"
           class={`mobile-accordion-btn flex w-full items-center justify-between px-3 py-2.5 rounded-md sm:rounded-lg text-base font-semibold transition-colors cursor-pointer ${
-            currentPath.includes('proposal') || currentPath.includes('recruitment') || currentPath.includes('staffing') || currentPath.includes('consulting') || currentPath.includes('customized')
+            isService
               ? 'text-[#FF3130] bg-red-50/50'
               : 'text-slate-800 hover:text-[#0C487A]'
           }`}
@@ -339,7 +325,7 @@ const resourcesDropdown = [
         <div class="mobile-accordion-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
           <div class="overflow-hidden pl-3 pr-1 space-y-1">
             {servicesDropdown.map((sub) => {
-              const isActive = sub.href.replace(/\/$/, '') === normalizedCurrentPath;
+              const isActive = sub.href.replace(/\/$/, '') === activeService;
               return (
                 <a
                   href={sub.href}
@@ -428,6 +414,11 @@ const resourcesDropdown = [
 </aside>
 
 <style>
+  @media (min-width: 1024px) and (max-width: 1160px) {
+    #header-inner .nav-link { padding-inline: 0.4rem; }
+    #header-inner nav { gap: 0.25rem; margin-inline: 0.4rem; }
+  }
+
   #main-header {
     transform: translate3d(0, 0, 0);
     backface-visibility: hidden;
@@ -554,7 +545,7 @@ const resourcesDropdown = [
   });
 
   function updateActiveServiceLink() {
-    const current = window.location.pathname.replace(/\/$/, '') || '/';
+    const current = document.getElementById('main-header')?.dataset.activeService;
     document.querySelectorAll<HTMLAnchorElement>('.service-nav-item').forEach((link) => {
       const href = link.getAttribute('href')?.replace(/\/$/, '');
       const isActive = Boolean(href && href === current);

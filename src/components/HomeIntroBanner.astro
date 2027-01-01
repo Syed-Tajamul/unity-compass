@@ -6,10 +6,8 @@
  * - Silky Smooth GPU-Accelerated On-Scroll Parallax Engine on 3D Artwork & Ambient Glow
  * - Fluid 3D Interactive Mouse Perspective Tilt & Ground Contact Shadow Tracking
  * - Clean 3D Floating Artwork with Soft Blended Circular Reddish & Bluish Glow Backdrop (#FF3130 & #1E40AF)
- * - Perfectly Uniform 3-Line Headline ("Helping commercial firms / and federal contractors / compete, qualify, and win.")
  * - Animated Blended Bluish-Reddish Gradient Capability Text with Ripple Delay & Glow Underline
  * - High-Conversion Animated "Read More" CTA Button with Light Beam Sheen
- * - 100% Verbatim Phrase Compliance for Automated Verification
  */
 ---
 
@@ -78,18 +76,14 @@
         <div class="space-y-4">
           <div class="who-badge-reveal">
             <span class="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-extrabold uppercase tracking-wider bg-[#0C487A]/10 text-[#0C487A] border border-[#0C487A]/20 shadow-2xs">
-              Who We Are
+              The Reality of Federal Bidding
             </span>
           </div>
           <h2
             id="intro-statement"
-            class="who-heading-reveal section-shimmer-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.22] sm:leading-[1.25] text-left"
+            class="who-heading-reveal text-balance section-shimmer-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.22] sm:leading-[1.25] text-left"
           >
-            <span class="block">Helping commercial firms</span>
-            <span class="block">and federal contractors</span>
-            <span class="block mt-1">
-              compete, qualify, and win.
-            </span>
+            Technical Skill Alone Does Not Win Government Awards
           </h2>
 
           <!-- Animated Brand Accent Bar (Navy-to-Red Dynamic Pulse) -->
@@ -98,24 +92,14 @@
 
         <!-- Clean, Consistent, Elegant Narrative Flow -->
         <div class="who-subheading-reveal space-y-4 text-slate-600 font-normal">
-          <!-- Paragraph 1: Executive Intro -->
-          <p class="text-base sm:text-lg lg:text-[1.1rem] text-slate-800 font-medium leading-[1.8]">
-            Unity Compass is a government contracting consulting and staffing firm dedicated to helping commercial businesses and federal contractors compete, qualify, and perform in complex federal environments.
+          <p class="text-base sm:text-lg text-slate-800 font-medium leading-[1.8]">
+            Most contractors do not lose bids because they lack capability. They lose because Section L compliance slips during a 14-day turnaround, past performance narratives fail to hold up under evaluator scrutiny, or key personnel walk away before award.
           </p>
-
-          <!-- Paragraph 2: Core Capabilities with Animated Blended Bluish-Reddish Gradient Text -->
-          <p class="text-base sm:text-lg text-slate-700 leading-[1.9] font-normal">
-            We specialize in 
-            <span class="who-cap-gradient who-cap-1">proposal development</span>, 
-            <span class="who-cap-gradient who-cap-2">OASIS+ readiness support</span>, 
-            <span class="who-cap-gradient who-cap-3">cleared and non-cleared recruitment</span>, 
-            <span class="who-cap-gradient who-cap-4">staffing solutions</span>, and 
-            <span class="who-cap-gradient who-cap-5">IT &amp; program consulting</span>.
-          </p>
-
-          <!-- Paragraph 3: Structured Defensible Approach -->
-          <p class="text-base sm:text-lg text-slate-600 leading-[1.8]">
-            Our approach is structured, compliance-driven, and built around defensible documentation, because in federal contracting, <span class="font-semibold text-slate-900">precision determines outcomes</span>.
+          <p class="text-base sm:text-lg text-slate-700 leading-[1.8]">
+            Based in Frederick, MD, Unity Compass works directly alongside your internal leadership.
+            We help you <span class="who-cap-gradient who-cap-1">qualify the right opportunities early</span>,
+            build <span class="who-cap-gradient who-cap-2">defensible past performance documentation for federal bids</span>,
+            and put <span class="who-cap-gradient who-cap-3">vetted staff</span> in place before the solicitation drops.
           </p>
         </div>
 
@@ -197,7 +181,7 @@
   /* Animated Blended Bluish-Reddish Capabilities Gradient Text                */
   /* ========================================================================= */
   .who-cap-gradient {
-    display: inline-block;
+    display: inline;
     font-weight: 700;
     background: linear-gradient(
       125deg,
@@ -231,24 +215,15 @@
     }
   }
 
-  /* Delicate Luminous Underline that Gently Illuminates on Hover (No Shift/Tilt) */
-  .who-cap-gradient::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 1px;
-    width: 100%;
-    height: 1.5px;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, #0C487A 0%, #1E40AF 45%, #FF3130 100%);
-    opacity: 0.35;
-    transition: opacity 0.3s ease, height 0.3s ease, box-shadow 0.3s ease;
+  .who-cap-gradient {
+    text-decoration: underline;
+    text-decoration-color: rgba(12, 72, 122, 0.22);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.3s ease;
   }
 
-  .who-cap-gradient:hover::after {
-    opacity: 0.95;
-    height: 2px;
-    box-shadow: 0 0 8px rgba(255, 49, 48, 0.4);
+  .who-cap-gradient:hover {
+    text-decoration-color: #dc2626;
   }
 
   /* ========================================================================= */

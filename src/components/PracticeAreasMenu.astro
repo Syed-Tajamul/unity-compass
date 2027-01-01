@@ -1,51 +1,9 @@
 ---
-/**
- * PracticeAreasMenu.astro
- * 
- * Clean, modern executive service practice area navigation menu.
- * Matches Contrageix-style vertical list:
- * - Clean left-aligned typography
- * - Thin, subtle horizontal dividers between items
- * - Active service page highlighted as a solid royal blue rounded pill with subtle warm shadow
- * - Inactive services transition smoothly on hover
- * - No distracting dots or chevron arrows
- */
+import { serviceLinks } from '../data/practices';
 
-interface Props {
-  activeId: 'proposal-development' | 'recruitment' | 'staffing' | 'it-consulting' | 'customized-support';
-}
-
+interface Props { activeId: string }
 const { activeId } = Astro.props;
-
-const practiceServices = [
-  {
-    id: 'proposal-development',
-    name: 'Proposal Development Services',
-    href: '/proposal-development-services',
-  },
-  {
-    id: 'recruitment',
-    name: 'Security-Cleared Recruitment',
-    href: '/recruitment-services',
-  },
-  {
-    id: 'staffing',
-    name: 'Staffing Solutions',
-    href: '/staffing',
-  },
-  {
-    id: 'it-consulting',
-    name: 'IT & Program Consulting',
-    href: '/information-technology-and-business-consulting',
-  },
-  {
-    id: 'customized-support',
-    name: 'Customized Support Services',
-    href: '/customized-support-services',
-  },
-];
-
-const visibleServices = practiceServices.filter((service) => service.id !== activeId);
+const visibleServices = serviceLinks.filter(item => item.href !== '/' + activeId + '/');
 ---
 
 <div class="rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white/95 backdrop-blur-md p-6 sm:p-7 lg:p-8 shadow-[0_12px_36px_-10px_rgba(11,37,83,0.08)] flex flex-col justify-center h-full select-none">
